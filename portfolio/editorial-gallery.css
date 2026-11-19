@@ -212,16 +212,12 @@
     }
 }
 
-clear
-clear
 
 
 
 
 
-cd ~/Documents/WebDev/0shubhankar.github.io
 
-cat >> portfolio/editorial-gallery.css <<'CSS'
 
 /* Refined editorial chapter typography */
 .editorial-chapter h2 {

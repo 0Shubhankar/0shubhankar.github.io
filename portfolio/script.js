@@ -7,7 +7,7 @@ const portfolioItems = [
         title: "Comparative Crime Mapping: New York, Los Angeles, and Chicago",
         titleLink: "1/crime-heatmaps.html",
         tags: ["Crime", "Urban Crime", "Data", "JavaScript", "Python", "Leaflet", "OpenStreetMap", "Interactive", "Mapping", "New York", "Los Angeles", "Chicago"],
-        image: "images/previews/01.webp",
+        image: "images/previews/project01gallery.png",
     },
     {
         projectType: "Dynamic Information Visualization", //  
@@ -15,7 +15,7 @@ const portfolioItems = [
         title: "Navigating Manhattan: Traffic Insights Around Major Event Venues",
         titleLink: "2/index.html",
         tags: ["Traffic", "Urban Mobility", "Event Impact", "JavaScript", "Leaflet", "GSAP", "ScrollMagic", "Interactive", "Mapping", "Event Spaces", "Vehicle Density", "Day-Night Patterns"],
-        image: "images/previews/02.webp",
+        image: "images/previews/project02gallery.png",
     },
     {
         projectType: "Data-Driven Insights", //  
@@ -23,7 +23,7 @@ const portfolioItems = [
         title: "A-star Algorithm in Action: Visualizing the Path from Manhattan to JFK",
         titleLink: "4/allinone/city-pathfinding-analysis.html",
         tags: ["Pathfinding", "A* Algorithm", "Visualization", "heapq", "JavaScript", "Python", "Leaflet", "OSMnx", "NetworkX", "Shortest Path", "Mapping", "Manhattan to JFK"],
-        image: "images/previews/03.webp",
+        image: "images/previews/project04gallery.png",
     },
     {
         projectType: "Civic Data Innovation", //  
@@ -31,7 +31,7 @@ const portfolioItems = [
         title: "Exploring School Accessibility in Shibuya, Japan",
         titleLink: "3/shibuya-school-accessibility.html",
         tags: ["School Accessibility", "Isochrone Maps", "Pedestrian Safety", "Data Analysis", "JavaScript", "OSMnx", "OpenStreetMap", "GSAP", "ScrollMagic", "Interactive Visualization", "Mapping", "Shibuya"],
-        image: "images/previews/04.webp",
+        image: "images/previews/project03gallery.png",
     },
     {
         projectType: "Interactive Data Experience", //  
@@ -39,7 +39,7 @@ const portfolioItems = [
         title: "Urban Dynamics and Coffee Shops: A Visual Exploration through Cluster and Density Maps",
         titleLink: "5/coffee-shop-analysis.html",
         tags: ["Urban Dynamics", "Coffee Shops", "Social Hubs", "Gentrification", "Community Engagement", "JavaScript", "Leaflet", "OpenStreetMap", "Density Maps", "Cluster Maps", "Retail Impact", "Third Places"],
-        image: "images/previews/05.webp",
+        image: "images/previews/project05gallery.png",
     },
     {
         projectType: "Visual Data Exploration", //  
@@ -55,7 +55,7 @@ const portfolioItems = [
         title: "Urban Safety and Spatial Dynamics: A Comprehensive Analysis of Crime Correlation with Urban Attributes in Washington D.C",
         titleLink: "7/dc-urban-safety-analysis.html",
         tags: ["Urban Safety", "Crime Analysis", "Spatial Dynamics", "R-tree", "D3.js", "Pandas", "Overpass API", "Maplibre", "Three.js", "Leaflet", "OpenStreetMap", "Word Cloud"],
-        image: "images/previews/07.webp",
+        image: "images/previews/project07gallery.png",
     },
     {
         projectType: "Geospatial Analysis", //  
@@ -63,7 +63,7 @@ const portfolioItems = [
         title: "NoExit Nexus: Why Are Indian Cities Plagued with Dead-End Streets?",
         titleLink: "8/dead-end-roads-analysis.html",
         tags: ["Transport Planning", "Dead-End Streets", "Traffic Congestion", "NetworkX", "Folium", "Geopandas", "OSMnx", "Map Visualization", "MapLibre","Infrastructure", "Mumbai", "Delhi", "Bengaluru"],
-        image: "images/previews/08.webp",
+        image: "images/previews/project08gallery.png",
     },
     {
         projectType: "Dynamic Information Visualization", //  
@@ -71,7 +71,7 @@ const portfolioItems = [
         title: "Congestion Pricing ",
         titleLink: "9/road-pricing-simulation.html",
         tags: ["Congestion Pricing", "Transportation Planning", "ERP System", "Leaflet", "Map Visualization", "JavaScript", "Traffic Simulation", "Heatmap", "OpenStreetMap", "Dynamic Controls", "Singapore", "Revenue Tracking"],
-        image: "images/previews/09.webp",
+        image: "images/previews/project09gallery.png",
     },
     {
         projectType: "Interactive Data Experience", //  
@@ -95,7 +95,7 @@ const portfolioItems = [
         title: "CityScape Classifier",
         titleLink: "12/image-classification.html",
         tags: ["Image Gallery", "Highcharts", "Places365 ResNet50", "Radar Chart", "Tweakpane", "Image Classification", "Model training", "Interactive Visualization", "python", "Indian Cities", "Image Classification", "Wikipedia Images"],
-        image: "images/previews/12.webp",
+        image: "images/previews/project12gallery.png",
     },
     {
         projectType: "Interactive Data Experience", //  
@@ -119,7 +119,7 @@ const portfolioItems = [
         title: "Parking Print",
         titleLink: "15/city-parking-analysis.html",
         tags: ["City Parking", "Maplibre", "OpenStreetMap", "City Infrastructure", "Parking Area Analysis", "Urban Transport", "Parking Density", "Interactive Maps", "Parking Space Allocation", "Car Density Mapping", "Parking Infrastructure", "Dynamic Maps"],
-        image: "images/previews/15.webp",
+        image: "images/previews/project15gallery.png",
     },
     {
         projectType: "Geospatial Analysis", //  
@@ -127,7 +127,7 @@ const portfolioItems = [
         title: "CBD Spectrum",
         titleLink: "16/city-centre-activity.html",
         tags: ["City Visualization", "Activity Ratings", "MapLibre", "Interactive Charts", "Urban Districts", "Business District Analysis", "Doughnut Charts", "Central Business Districts", "Public Spaces Evaluation", "User Preferences", "Data Sorting", "Map Integration"],
-        image: "images/previews/16.webp",
+        image: "images/previews/project16gallery.png",
     },
     {
         projectType: "Data-Driven Insights", //  
@@ -135,7 +135,7 @@ const portfolioItems = [
         title: "Dynamic Traffic Simulation at Connaught Place: Insights from the Krauss Car-Following Model",
         titleLink: "17/waiting-time-visualization.html",
         tags: ["Krauss Car-Following Model", "Traffic Flow Simulation", "Connaught Place Simulation", "SUMO", "Python", "TraCI", "Netedit", "Waiting Time Visualization", "Vehicle Speed Calculation", "Traffic Management", "Acceleration/Deceleration Dynamics", "Urban Mobility Analysis"],
-        image: "images/previews/17.webp",
+        image: "images/previews/project17gallery.png",
     },
     {
         projectType: "Dynamic Information Visualization", //  
@@ -143,7 +143,7 @@ const portfolioItems = [
         title: "Honk If You’re Impatient: A Mumbai Traffic Simulation Saga",
         titleLink: "18/traffic-honking-simulation.html",
         tags: ["SUMO Simulation", "Urban Traffic Modeling", "TraCI Integration", "Python", "Traffic Scenario Analysis", "Vehicle Honking Behavior", "Chhatrapati Shivaji Maharaj Terminus", "Traffic Management Strategies", "Proximity Threshold Simulation", "Driver Patience Sensitivity", "Traffic Flow Dynamics", "Scenario-Based Simulation"],
-        image: "images/previews/18.webp",
+        image: "images/previews/project18gallery.png",
     },
     {
         projectType: "Civic Data Innovation", //  
@@ -175,7 +175,7 @@ const portfolioItems = [
         title: "Green Lights & Quick Rides: Optimizing Emergency Response",
         titleLink: "22/emergency-response-comparison.html",
         tags: ["SUMO", "TraCI", "Emergency Vehicle Simulation", "Traffic Signal Preemption", "Dijkstra's Algorithm", "Python", "Urban Mobility", "Traffic Optimization", "Simulation", "Emergency Response Routing", "Krauss Car-Following Model", "New York City"],
-        image: "images/previews/22.webp",
+        image: "images/previews/project22gallery.png",
     },
     {
         projectType: "Civic Data Innovation", //  
