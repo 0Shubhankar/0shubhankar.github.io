@@ -975,6 +975,164 @@ canvas { display: block; }
     }
 }
 </style>
+<style>
+/* CUSTOM_SETUP_STEPS_V1 */
+#scenario-picker.policy-cinematic.custom-setup-open {align-items:flex-start;}
+#scenario-picker.policy-cinematic.custom-setup-open #scenario-form {margin:0 auto; padding-bottom:32px;}
+#policy-custom-scene {overflow:visible;}
+#policy-custom-scene .custom-setup-nav {position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#090b0e;padding:12px 0;border-bottom:1px solid #514837;margin:0 0 24px;}
+#scenario-form .custom-setup-nav #policy-custom-back {margin:0;padding:9px 0;}
+#custom-step-label {font:10px/1.4 Arial,sans-serif;letter-spacing:.12em;color:#bca477;}
+#custom-setup-error {width:100%;margin:0;color:#e6b8a3;font:13px/1.4 Arial,sans-serif;}
+#custom-setup-error:empty {display:none;}
+#scenario-form #custom-roles {display:grid;gap:14px;}
+#scenario-form .custom-institution-card {padding:16px 18px;border:1px solid #514837;background:#121519;min-width:0;}
+#scenario-form .custom-institution-card label {margin-top:10px;}
+#scenario-form .custom-institution-card label:first-child {margin-top:0;color:#cbb78e;}
+#scenario-form .custom-institution-card input,#scenario-form .custom-institution-card textarea {width:100%;scroll-margin-top:90px;}
+#scenario-form .custom-setup-action {display:block;margin:22px auto 0;padding:13px 25px;border:1px solid #9b8661;color:#eee8d9;background:transparent;}
+#scenario-form #policy-custom-enter {margin-top:24px;}
+@media(max-width:650px){#scenario-form .custom-institution-card{padding:12px;}#custom-step-label{font-size:9px;letter-spacing:.06em;}}
+</style>
+
+<style>
+/* CUSTOM_SETUP_VIEWPORT_V2 */
+
+#scenario-picker.policy-cinematic.custom-setup-open {
+    display: block;
+    overflow: hidden;
+    padding: clamp(12px, 2.5vh, 24px);
+}
+
+#scenario-picker.policy-cinematic.custom-setup-open #scenario-form {
+    display: flex;
+    flex-direction: column;
+    width: min(1060px, 100%);
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+}
+
+#scenario-form #policy-custom-scene {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+#policy-custom-scene .custom-setup-nav {
+    position: static;
+    flex: 0 0 auto;
+    margin: 0 0 12px;
+    padding: 4px 0 10px;
+}
+
+#scenario-form #custom-policy {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#custom-question-step {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 8px;
+}
+
+#custom-institution-step {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#custom-institution-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 10px 14px;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #655943 transparent;
+}
+
+#scenario-form #custom-roles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+}
+
+#scenario-form .custom-institution-card {
+    padding: 14px;
+}
+
+#scenario-form .institution-behaviour {
+    margin: 4px 0 0;
+    padding: 0;
+    border-bottom: 0;
+}
+
+#scenario-form #policy-custom-enter {
+    flex-shrink: 0;
+    margin: 12px auto 0;
+    padding: 12px 30px;
+}
+
+#custom-institution-step .policy-scene-header {
+    margin-bottom: 20px;
+}
+
+@media(max-width: 740px) {
+    #scenario-form #custom-roles {
+        grid-template-columns: 1fr;
+    }
+
+    #custom-institution-scroll {
+        padding: 6px 3px 12px;
+    }
+}
+</style>
+
+
+<style>
+#intro-card:not(.speech-bubble) {
+    width: min(700px, 88vw);
+    padding: 22px 28px;
+}
+#intro-card:not(.speech-bubble) #intro-name {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 400 !important;
+    line-height: 1.3;
+}
+#intro-card:not(.speech-bubble) #intro-subtitle {
+    font-size: clamp(14px, 1.5vw, 17px);
+    font-weight: 400 !important;
+    line-height: 1.6;
+    color: #d1c9ba;
+}
+#intro-card:not(.speech-bubble) #intro-role {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: .15em;
+}
+.round-title {
+    font-weight: 400 !important;
+    font-size: clamp(42px, 7vw, 88px);
+}
+.round-topic {
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 400 !important;
+    line-height: 1.5;
+}
+</style>
 </head>
 
 <body>
@@ -1062,7 +1220,7 @@ canvas { display: block; }
         <div class="round-line top"></div>
         <h2 class="round-title">DEBATE 01</h2>
         <div class="round-line bottom"></div>
-        <div class="round-stage">SHOULD THE CITY BORROW?</div>
+        <div class="round-stage">GREEN BOND FINANCING</div>
         <div class="round-topic">Green bond financing for neighbourhood park improvements</div>
     </div>
 </div>
@@ -1165,7 +1323,7 @@ canvas { display: block; }
  <div id="policy-card-scene">
   <header class="policy-scene-header"><p class="policy-eyebrow">THE DELIBERATION</p><h2 id="policy-scene-heading" tabindex="-1">What should we deliberate today?</h2><p>Choose an issue to bring before the institutions.</p></header>
   <div class="policy-card-grid">
-   <button type="button" class="policy-choice-card" data-policy="green"><span class="policy-category">PUBLIC FINANCE</span><strong>Green Bond Financing</strong><span class="policy-question">Should the city borrow to improve neighbourhood parks?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
+   <button type="button" class="policy-choice-card" data-policy="green"><strong>Green Bond Financing</strong><span class="policy-question">How should the city finance and implement neighbourhood park improvements?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
    
    
    
@@ -1174,14 +1332,24 @@ canvas { display: block; }
   <p class="policy-footnote">Hypothetical scenarios for exploring institutional perspectives.</p>
  </div>
  <div id="policy-custom-scene" hidden>
-  <button id="policy-custom-back" type="button" class="policy-text-button">← All policies</button>
-  <header class="policy-scene-header"><p class="policy-eyebrow">OPEN DELIBERATION</p><h2>Introduce a policy</h2><p>What question should the institutions consider?</p></header>
+  <nav class="custom-setup-nav" aria-label="Custom policy setup">
+ <button id="policy-custom-back" type="button" class="policy-text-button">← All policies</button>
+ <span id="custom-step-label">STEP 1 OF 2 · POLICY</span>
+ <p id="custom-setup-error" role="alert"></p>
+ </nav>
   <div id="custom-policy" hidden>
+ <section id="custom-question-step">
+ <header class="policy-scene-header"><p class="policy-eyebrow">OPEN DELIBERATION</p><h2>Introduce a policy</h2><p>What question should the institutions consider?</p></header>
 <label for="custom-question">Policy question</label><textarea id="custom-question" maxlength="240" rows="3" placeholder="Should the city convert its CBD into a pedestrian-only zone?"></textarea>
 <label for="custom-evidence">Additional information (optional)</label><textarea id="custom-evidence" maxlength="1000" rows="3" placeholder="Include relevant facts or explicit assumptions. Unverified information stays labelled as such."></textarea>
-<details><summary>Customize the six institutions (optional)</summary><div id="custom-roles"></div></details>
-</div>
-  <button id="policy-custom-enter" type="submit">Enter War Room</button>
+<button id="custom-setup-next" type="button" class="custom-setup-action">Define the institutions →</button>
+ </section>
+ <section id="custom-institution-step" hidden><div id="custom-institution-scroll">
+ <header class="policy-scene-header"><p class="policy-eyebrow">THE INSTITUTIONS</p><h2 id="custom-institution-heading" tabindex="-1">Who is at the table?</h2><p>Define six distinct institutions and what each represents. Review or edit the suggested roles and responsibilities before entering.</p></header>
+ <div id="custom-roles"></div></div>
+ <button id="policy-custom-enter" type="submit">Enter War Room</button>
+ </section>
+ </div>
  </div>
  <p id="scenario-error" role="alert"></p>
  <button id="scenario-cancel" type="button" hidden>Return to discussion</button>
@@ -1512,7 +1680,7 @@ let dramaNodes = {
 
 
     opening: L(5,
-        "Should we borrow $15 million to improve the neighbourhood's parks?",
+        "Should the city borrow $15 million to improve neighbourhood parks?",
         "finance"),
 
     finance: L(0,
@@ -1520,7 +1688,7 @@ let dramaNodes = {
         "community"),
 
     community: L(4,
-        "The waterfront received $30 million last year. Why are we different?",
+        "Whenever our neighbourhood needs investment, we are told that funds are limited. Why are our needs always treated as less urgent?",
         "environment"),
 
     environment: L(1,
@@ -1567,7 +1735,7 @@ let dramaNodes = {
     ),
 
     challengeFinance: L(0,
-        "The waterfront had dedicated funding. We should investigate similar options here.",
+        "The waterfront financing is unverified. We should investigate whether comparable funding options exist here.",
         "financeFollowup"),
 
     financeFollowup: L(4,
@@ -1767,7 +1935,7 @@ const orbitDuration = reducedMotion ? 1 : 6;
 const introStart = titleDuration + orbitDuration;
 const speakerDuration = 5.5;
 const briefingStart = introStart + 6 * speakerDuration;
-const debateStart = briefingStart + 6;
+const debateStart = briefingStart + 9;
 const debateLiveStart = debateStart + 3.6;
 
 
@@ -3112,7 +3280,7 @@ function advanceOpeningIfReady(now){
  if(!openingPlaying||liveBusy||debateConsulting||!isOpeningNode())return;
  if(currentPhase!=='drama-'+dramaId){openingChanged=now;return;}
  const node=dramaNodes[dramaId];
- if(now-openingChanged<Math.max(3000,(node.text?.length||0)*25))return;
+ if(now-openingChanged<Math.max(5000,(node.text?.length||0)*65))return;
  if(node.next && (activeScenario ? /^position-\d+$/.test(node.next) : ['finance','community','environment','health','water','councilSummary'].includes(node.next))){advanceDrama();}
  else {openingPlaying=false;collectiveStatus.textContent='Opening positions heard. Starting prepared counterarguments…';syncCollectiveControls(true);if(!collectiveRound)void runCollective('instant');}
 }
@@ -3250,7 +3418,43 @@ const policyForm=document.getElementById('scenario-form');
 const policyCardScene=document.getElementById('policy-card-scene');
 const policyCustomScene=document.getElementById('policy-custom-scene');
 const policyHeading=document.getElementById('policy-scene-heading');
+const customQuestionStep=document.getElementById('custom-question-step');
+const customInstitutionStep=document.getElementById('custom-institution-step');
+const customSetupError=document.getElementById('custom-setup-error');
+const customBack=document.getElementById('policy-custom-back');
+let customStep=1;
+function showCustomStep(step){
+ customStep=step;
+ customQuestionStep.hidden=step!==1;customInstitutionStep.hidden=step!==2;
+ customBack.textContent=step===1?'← All policies':'← Policy question';
+ document.getElementById('custom-step-label').textContent=step===1?'STEP 1 OF 2 · POLICY':'STEP 2 OF 2 · INSTITUTIONS';
+ customSetupError.textContent='';scenarioError.textContent='';picker.scrollTop=0;
+ document.getElementById('custom-question-step').scrollTop=0;
+ document.getElementById('custom-institution-scroll').scrollTop=0;
+ (step===1?document.getElementById('custom-question'):document.getElementById('custom-institution-heading')).focus({preventScroll:true});
+}
+function advanceCustomSetup(){
+ const q=document.getElementById('custom-question');
+ if(!q.value.trim()){customSetupError.textContent='Enter a policy question to continue.';q.focus();return false;}
+ showCustomStep(2);return true;
+}
+function validateCustomInstitutions(){
+ const names=new Set();
+ for(let i=0;i<6;i++){
+  const name=document.getElementById('custom-role-'+i), mandate=document.getElementById('custom-mandate-'+i);
+  const normalized=name.value.trim().replace(/\s+/g,' ').toLowerCase();
+  let field=null,message='';
+  if(!normalized){field=name;message='Enter a name for institution '+(i+1)+'.';}
+  else if(names.has(normalized)){field=name;message='Use six distinct institutional names.';}
+  else if(!mandate.value.trim()){field=mandate;message='Describe what institution '+(i+1)+' represents.';}
+  if(field){customSetupError.textContent=message;field.focus({preventScroll:true});field.scrollIntoView({block:'center'});return false;}
+  names.add(normalized);
+ }
+ customSetupError.textContent='';return true;
+}
+document.getElementById('custom-setup-next').addEventListener('click',advanceCustomSetup);
 function showPolicyCards(focus=true){
+ picker.classList.remove('custom-setup-open');
  policyTitleScene.hidden=true;policyForm.hidden=false;
  policyCardScene.hidden=false;policyCustomScene.hidden=true;
  picker.scrollTop=0;scenarioError.textContent='';
@@ -3258,8 +3462,7 @@ function showPolicyCards(focus=true){
 }
 function showCustomPolicy(){
  policyCardScene.hidden=true;policyCustomScene.hidden=false;
- scenarioChoice.value='custom';updateScenarioForm();picker.scrollTop=0;
- document.getElementById('custom-question').focus({preventScroll:true});
+ scenarioChoice.value='custom';updateScenarioForm();picker.classList.add('custom-setup-open');showCustomStep(1);
 }
 for(const button of document.querySelectorAll('[data-policy]')){
  button.addEventListener('click',()=>{
@@ -3268,14 +3471,14 @@ for(const button of document.querySelectorAll('[data-policy]')){
   policyForm.requestSubmit();
  });
 }
-document.getElementById('policy-custom-back').addEventListener('click',()=>{showPolicyCards();});
+customBack.addEventListener('click',()=>{if(customStep===2)showCustomStep(1);else showPolicyCards();});
 // A standalone title scene plays once, then gives way to the cards.
 const titleReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 setTimeout(()=>{if(scenarioChoosing&&!hasEntered)showPolicyCards();},titleReduced?100:3200);
 customDefaults.forEach((r,i)=>{
- const l=document.createElement('label');l.textContent='Institution '+(i+1);l.htmlFor='custom-role-'+i;
+ const l=document.createElement('label');l.textContent='Institution '+(i+1)+' · Name';l.htmlFor='custom-role-'+i;
  const input=document.createElement('input');input.id='custom-role-'+i;input.value=r.role;input.maxLength=60;
- const m=document.createElement('label');m.textContent='Responsibility';m.htmlFor='custom-mandate-'+i;
+ const m=document.createElement('label');m.textContent='What does this institution represent?';m.htmlFor='custom-mandate-'+i;
  const mandate=document.createElement('textarea');mandate.id='custom-mandate-'+i;mandate.value=r.mandate;mandate.maxLength=180;mandate.rows=2;
  const settings=document.createElement('details');settings.className='institution-behaviour';
  const summary=document.createElement('summary');summary.textContent='Behaviour (optional)';settings.appendChild(summary);
@@ -3289,14 +3492,15 @@ customDefaults.forEach((r,i)=>{
  addPreference('custom-compromise-'+i,'Approach to compromise',[['default','Institutional default'],['principled','Protect essential requirements'],['conditional','Consider conditional alternatives'],['flexible','Actively seek common ground']]);
  const focusLabel=document.createElement('label');focusLabel.htmlFor='custom-priority-'+i;focusLabel.textContent='Additional priority (optional)';
  const priority=document.createElement('input');priority.id='custom-priority-'+i;priority.maxLength=140;priority.placeholder='e.g. Protect low-income households';
- const note=document.createElement('small');note.textContent='These preferences guide Live AI. Instant Debate remains prepared and does not adapt to them.';
+ const note=document.createElement('small');note.textContent='';
  settings.append(focusLabel,priority,note);
- customRoles.append(l,input,m,mandate,settings);
+ const institutionCard=document.createElement('section');institutionCard.className='custom-institution-card';
+ institutionCard.append(l,input,m,mandate,settings);customRoles.appendChild(institutionCard);
 });
 function updateScenarioForm(){
  const key=scenarioChoice.value;
  document.getElementById('custom-policy').hidden=key!=='custom';
- document.getElementById('scenario-description').textContent=key==='green'?'Should the city borrow to improve neighbourhood parks?':key==='custom'?'Define a question and optionally edit the institutional responsibilities.':presets[key].question;
+ document.getElementById('scenario-description').textContent=key==='green'?'How should the city finance and implement neighbourhood park improvements?':key==='custom'?'Define a question and six institutional responsibilities.':presets[key].question;
  scenarioError.textContent='';
 }
 scenarioChoice.addEventListener('change',updateScenarioForm);
@@ -3311,6 +3515,10 @@ scenarioCancel.addEventListener('click',()=>{
 });
 document.getElementById('scenario-form').addEventListener('submit',event=>{
  event.preventDefault();if(liveBusy)return;
+ if(scenarioChoice.value==='custom'){
+  if(customStep!==2){advanceCustomSetup();return;}
+  if(!validateCustomInstitutions())return;
+ }
  try{
   const selected=makeScenario(scenarioChoice.value,{question:document.getElementById('custom-question').value,evidence:document.getElementById('custom-evidence').value,roles:customDefaults.map((_,i)=>({role:document.getElementById('custom-role-'+i).value,mandate:document.getElementById('custom-mandate-'+i).value,behaviour:{risk:document.getElementById('custom-risk-'+i).value,compromise:document.getElementById('custom-compromise-'+i).value,priority:document.getElementById('custom-priority-'+i).value}}))});
   if(hasEntered && !confirm('Start a new policy? The current discussion history will be cleared.'))return;
@@ -3318,8 +3526,8 @@ document.getElementById('scenario-form').addEventListener('submit',event=>{
   activeScenario=selected;introductions=content.introductions;dramaNodes=content.nodes;openingArgumentLabels=content.labels;consultations=content.consultations;
   roleTitles=introductions.map(p=>p.role);
   document.querySelector('#debate p').textContent=(selected?.key==='custom'?selected.question:selected?.title)||'Green Bond Financing — Neighbourhood Park Improvement';
-  document.querySelector('.round-stage').textContent=selected?.key==='custom'?'THE QUESTION BEFORE THE ROOM':selected?selected.title.toUpperCase():'SHOULD THE CITY BORROW?';
-  document.querySelector('.round-topic').textContent=selected?.question||'Green bond financing for neighbourhood park improvements';
+  document.querySelector('.round-stage').textContent=selected?.key==='custom'?'THE QUESTION BEFORE THE ROOM':selected?selected.title.toUpperCase():'GREEN BOND FINANCING';
+  document.querySelector('.round-topic').textContent=selected?.question||'Should the city issue a $15 million green bond?';
   hasEntered=true;scenarioChoosing=false;picker.hidden=true;previousFrame=performance.now();replay();
   // The masthead has already been shown: continue directly to the camera orbit.
   started -= titleDuration * 1000 + 1;

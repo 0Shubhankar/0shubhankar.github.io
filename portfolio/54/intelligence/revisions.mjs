@@ -1,5 +1,5 @@
 // POLICY_REVISION_V1: user-defined hypothetical scenario changes, not external facts.
-export const originalGreen='Should the city borrow $15 million through a green bond to improve neighbourhood parks?';
+export const originalGreen="How should the city finance and implement neighbourhood park improvements while balancing fiscal sustainability, environmental benefits, public health, water security and equitable access?";
 export function currentPolicy(original,changes){return [...changes].reverse().find(c=>c.kind==='revision')?.text||original;}
 export function applyChanges(dossier,changes){
  if(!changes.length)return dossier;

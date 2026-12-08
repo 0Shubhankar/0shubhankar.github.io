@@ -4,19 +4,51 @@
   "public": [
     {
       "id": "S-01",
-      "text": "Fictional proposal: $15 million of park improvements in a historically underserved neighbourhood, initially financed by a green bond."
+      "text": "Fictional proposal: $15 million for three neighbourhood parks, initially proposed for green bond financing."
     },
     {
       "id": "S-02",
-      "text": "Potential state grant of $5 million; neither eligibility nor award is confirmed."
+      "text": "A potential state grant of $5 million is not confirmed; eligibility, conditions and timing remain unknown."
     },
     {
       "id": "S-03",
-      "text": "The city approved $30 million for waterfront improvements last year; its financing structure and comparability are unverified."
+      "text": "The city approved $30 million for waterfront improvements last year. Its financing structure and comparability are unverified."
     },
     {
       "id": "S-04",
-      "text": "No financing or final park design has been authorized."
+      "text": "No financing, grant or final design is authorized."
+    },
+    {
+      "id": "S-05",
+      "text": "Annual recurring revenue is $85 million. Existing annual expenditure, including existing debt service, is $82.5 million. Annual budget headroom is $2.5 million. Outstanding debt is $40 million."
+    },
+    {
+      "id": "S-06",
+      "text": "Illustrative borrowing: 20-year maturity, 4% fixed rate and equal annual debt payments. The proposed minimum remaining annual budget headroom is $1 million, a fictional planning target, not a legal limit."
+    },
+    {
+      "id": "S-07",
+      "text": "Proposed capital allocation: $5 million for trees, landscaping and rain gardens; $4 million for accessible paths and public spaces; $3 million for recreation; $2 million for water-efficient irrigation; $1 million for planning and contingency."
+    },
+    {
+      "id": "S-08",
+      "text": "Additional annual operating cost estimate for all three parks is $450,000. An illustrative first phase covering two parks costs $8 million, with additional annual operating costs of $250,000; remaining work is unfunded."
+    },
+    {
+      "id": "S-09",
+      "text": "Existing park tree canopy is assumed to be 12%; proposed target is 25% within 10 years. Heat exposure, inaccessible facilities and seasonal water constraints are concerns. Health benefits, water demand and final cost estimates remain uncertain."
+    },
+    {
+      "id": "S-10",
+      "text": "At the indicative rate and maturity, full $15 million borrowing has annual debt service of about $1.104 million and remaining annual headroom of about $946,000. If the $5 million grant is secured, $10 million borrowing has annual debt service of about $736,000 and remaining headroom of about $1.314 million."
+    },
+    {
+      "id": "S-11",
+      "text": "The $8 million first-phase borrowing has annual debt service of about $589,000 and remaining annual headroom of about $1.661 million. These estimates exclude issuance costs, revenue changes and unexpected expenditure; they do not establish actual affordability."
+    },
+    {
+      "id": "S-12",
+      "text": "A green bond requires eligible use of proceeds and credible project selection, proceeds management and reporting. Not every park expenditure necessarily qualifies. No interest rate advantage over conventional borrowing is assumed."
     }
   ],
   "institutions": [
@@ -32,7 +64,7 @@
         },
         {
           "id": "F-02",
-          "text": "Debt service, interest rates, maturity, unrestricted reserves and borrowing limits are unknown."
+          "text": "The illustrative new borrowing rate, maturity and debt payments are in the public dossier. Existing debt service is included in expenditure; its separate schedule, unrestricted reserves and legal borrowing limits are unknown."
         },
         {
           "id": "F-03",
@@ -48,7 +80,7 @@
       "records": [
         {
           "id": "E-01",
-          "text": "The neighbourhood has insufficient shade; exact canopy and heat measurements are unavailable."
+          "text": "Existing canopy is assumed to be 12%; the proposed target is 25% within 10 years. Exact heat measurements and achieved canopy are unknown."
         },
         {
           "id": "E-02",
@@ -96,7 +128,7 @@
         },
         {
           "id": "W-03",
-          "text": "Available water capacity, irrigation demand and maintenance costs are unquantified."
+          "text": "Seasonal water constraints exist; available capacity and irrigation demand remain unquantified. Additional annual operating costs are preliminary estimates, not verified maintenance budgets."
         }
       ]
     },
@@ -140,5 +172,7 @@
         }
       ]
     }
-  ]
+  ],
+  "question": "How should the city finance and implement neighbourhood park improvements while balancing fiscal sustainability, environmental benefits, public health, water security and equitable access?",
+  "scenarioVersion": 2
 }
