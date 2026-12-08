@@ -3296,5 +3296,174 @@ window.addEventListener('resize', () => {
 });
 
 </script>
+
+<style>
+#pwr-about-button {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #8a7655;
+    border-radius: 50%;
+    background: rgba(12,14,17,.95);
+    color: #c4aa76;
+    font: italic 20px Georgia, serif;
+    cursor: pointer;
+    z-index: 100;
+    transition: background .2s;
+}
+
+#pwr-about-button:hover {
+    background: #30291e;
+}
+
+#pwr-about {
+    position: fixed;
+    inset: auto auto 64px 18px;
+    margin: 0;
+    width: min(480px, calc(100vw - 36px));
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    padding: 30px;
+    border: 1px solid #655943;
+    background: #121519;
+    color: #ddd5c5;
+    font: 15px/1.75 Georgia, serif;
+    box-shadow: 0 12px 60px #0009;
+}
+
+#pwr-about::backdrop {
+    background: rgba(0,0,0,.65);
+}
+
+#pwr-about h2 {
+    font-size: 30px;
+    font-weight: normal;
+    color: #eee8d9;
+    margin: 8px 0 4px;
+}
+
+#pwr-about h3 {
+    font-size: 18px;
+    font-weight: normal;
+    color: #c4aa76;
+    margin: 24px 0 10px;
+}
+
+#pwr-about p {
+    margin: 14px 0;
+}
+
+#pwr-about .about-subtitle {
+    font: 10px/1.6 Arial, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #bca477;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #514837;
+}
+
+#pwr-about-close {
+    float: right;
+    border: 0;
+    background: transparent;
+    color: #bca477;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#pwr-about button:focus-visible,
+#pwr-about-button:focus-visible {
+    outline: 2px solid #c4aa76;
+    outline-offset: 4px;
+}
+</style>
+
+<button id="pwr-about-button"
+        type="button"
+        aria-label="About Policy War Room"
+        aria-haspopup="dialog"
+        title="About this experience">i</button>
+
+<dialog id="pwr-about" aria-labelledby="pwr-about-title">
+
+    <button id="pwr-about-close"
+            type="button"
+            aria-label="Close information">&times;</button>
+
+    <h2 id="pwr-about-title">Policy War Room</h2>
+
+    <div class="about-subtitle">
+        A Collective Deliberation Experiment
+    </div>
+
+    <p>Policy War Room explores how institutions with
+    different responsibilities, priorities and constraints
+    deliberate over public policy under uncertainty.</p>
+
+    <p>The environment allows participants to introduce
+    policy questions, configure institutional agents,
+    examine competing perspectives, introduce changing
+    circumstances and observe how institutional positions
+    evolve through deliberation.</p>
+
+    <p>The learning objective is to understand how and why
+    disagreements emerge, how institutional responsibilities
+    shape different interpretations of the same problem,
+    and how dialogue, negotiation and changing circumstances
+    can create opportunities for mutual understanding
+    and collective action.</p>
+
+    <h3>Development Status and Limitations</h3>
+
+    <p>This project is an early experimental prototype
+    requiring further iteration, methodological refinement
+    and validation.</p>
+
+    <p>Live AI deliberation relies on language models
+    running locally within the user's browser.
+    Computational and resource constraints, model
+    capabilities and hardware limitations may affect
+    response speed, consistency and reasoning quality.</p>
+
+    <p>A scripted deliberation mode is provided as a
+    more accessible and responsive alternative.</p>
+
+    <p>Through interactive experimentation, Policy War Room
+    seeks to cultivate curiosity, critical thinking
+    and a deeper appreciation of the complexity of
+    collective decision-making.</p>
+
+</dialog>
+
+<script>
+(() => {
+    const button = document.getElementById("pwr-about-button");
+    const panel = document.getElementById("pwr-about");
+    const close = document.getElementById("pwr-about-close");
+
+    button.addEventListener("click", () => panel.showModal());
+    close.addEventListener("click", () => panel.close());
+
+    panel.addEventListener("click", event => {
+        if (event.target !== panel) return;
+
+        const r = panel.getBoundingClientRect();
+
+        if (
+            event.clientX < r.left ||
+            event.clientX > r.right ||
+            event.clientY < r.top ||
+            event.clientY > r.bottom
+        ) {
+            panel.close();
+        }
+    });
+
+    panel.addEventListener("close", () => button.focus());
+})();
+</script>
+
 </body>
 </html>
