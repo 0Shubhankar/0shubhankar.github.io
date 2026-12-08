@@ -793,6 +793,148 @@ canvas { display: block; }
 }
 
 #skip-debate { display: none !important; }
+/* MULTI_POLICY_V1 */
+#skip-debate { display:none !important; }
+#scenario-change {position:fixed;top:25px;left:25px;z-index:21;background:#15171c;color:#c7bda6;border:1px solid #454139;padding:10px 14px;cursor:pointer;font:11px Arial,sans-serif;letter-spacing:.08em;}
+#scenario-picker {position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:rgba(9,11,14,.96);overflow:auto;}
+#scenario-picker[hidden], #custom-policy[hidden] {display:none!important;}
+#scenario-form {width:min(640px,100%);max-height:94vh;overflow:auto;padding:24px;border:1px solid #625641;background:#15171c;color:#e8dfce;}
+#scenario-form h1 {font-size:clamp(24px,4vw,34px);font-weight:normal;margin:0 0 8px;letter-spacing:.1em;}
+#scenario-form p,#scenario-form label {font-size:14px;line-height:1.45;}
+#scenario-form select,#scenario-form textarea,#scenario-form input {display:block;width:100%;margin:6px 0 12px;padding:9px;border:1px solid #625641;background:#191d21;color:#eee4d0;font:14px Georgia,serif;}
+#scenario-form button {padding:11px 16px;margin:6px 6px 0 0;background:#30291e;color:#eee4d0;border:1px solid #bca477;cursor:pointer;}
+#scenario-form details {margin:12px 0;} #scenario-form summary {cursor:pointer;color:#cbb78e;}
+#scenario-error {color:#f0b29e;}
+@media(max-width:650px){#scenario-change{top:14px;left:10px;}}
+/* COLLECTIVE_DEBATE_V1 */
+#collective-status {color:#d9c8a7;font:12px/1.4 Arial,sans-serif;overflow-wrap:anywhere;}
+#collective-stop[hidden] {display:none!important;}
+.collective-dialog {width:min(660px,94vw);max-height:86vh;overflow:auto;background:#15191d;color:#eee5d5;border:1px solid #a28c65;padding:22px;}
+.collective-dialog::backdrop {background:#0009;}
+.collective-dialog h2 {font-weight:normal;margin:0 0 12px;font-size:25px;}
+.collective-dialog p {font:14px/1.5 Georgia,serif;}
+.collective-dialog select {display:block;width:100%;background:#202328;color:#eee5d5;border:1px solid #625641;padding:10px;margin:8px 0;}
+.collective-dialog button {background:#27241e;color:#ead9b9;border:1px solid #8e7857;padding:10px 14px;cursor:pointer;margin:4px 6px 4px 0;}
+.collective-dialog small {display:block;color:#b7a98f;line-height:1.5;}
+#position-groups h3 {font:12px Arial,sans-serif;letter-spacing:.08em;color:#cbb78e;margin:20px 0 8px;text-transform:uppercase;}
+#position-groups article {border-left:2px solid #817054;padding:10px 12px;margin:8px 0;background:#1e2226;}
+#position-groups article strong {font: bold 12px Arial,sans-serif;}
+#position-groups article p {margin:6px 0;}
+#position-groups article small {color:#b9af9b;}
+/* DUAL_DEBATE_V1 */
+#instant-start {border-color:#bca477;background:#30291e;}
+#live-abort[hidden], #instant-start[hidden] {display:none!important;}
+/* CINEMATIC_POLICY_PICKER_V1 — presentation only */
+#scenario-picker {
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    padding:clamp(36px, 14vh, 150px) 24px 44px;
+    background:#090b0e; overflow:auto;
+}
+#scenario-picker[hidden] { display:none !important; }
+#scenario-picker .scenario-opening { width:min(1050px,100%); flex:none; text-align:center; }
+.scenario-masthead { margin:0 auto clamp(35px,6vh,65px); }
+.scenario-masthead h1 {
+    font-size:clamp(28px,5vw,76px); font-weight:normal; letter-spacing:.22em;
+    line-height:1.18; margin:0; color:#eee8d9; overflow-wrap:normal;
+}
+.scenario-masthead p {
+    font:11px/1.7 Arial,sans-serif; letter-spacing:.35em; color:#a89a7b; margin:16px 0 0;
+}
+#scenario-form {
+    width:min(540px,100%); max-height:none; overflow:visible; margin:0 auto;
+    padding:0; border:0; background:transparent; color:#e8dfce; text-align:center;
+}
+#scenario-form .scenario-invitation { font:normal clamp(17px,2vw,22px)/1.45 Georgia,serif; margin:0 0 20px; color:#d9ceba; }
+#scenario-form .scenario-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+#scenario-form select#scenario-choice {
+    border:0; border-bottom:1px solid #625641; border-radius:0;
+    background:#090b0e; color:#eee8d9; font:normal clamp(17px,2vw,23px)/1.5 Georgia,serif;
+    padding:12px 8px; margin:0 auto; text-align:center; text-align-last:center; cursor:pointer;
+}
+#scenario-form #scenario-description { font:normal 16px/1.6 Georgia,serif; color:#c1b59c; min-height:3.2em; margin:20px 0 12px; }
+#scenario-form .scenario-note { font:11px/1.6 Arial,sans-serif; color:#918775; margin:0 0 24px; }
+#scenario-form #scenario-error:empty { display:none; }
+#scenario-form button { background:transparent; border:1px solid #8e7b59; padding:12px 24px; letter-spacing:.12em; font:11px Arial,sans-serif; text-transform:uppercase; margin:4px; }
+#scenario-form button:hover, #scenario-form button:focus-visible { background:#242018; border-color:#c4aa76; }
+#scenario-form #custom-policy { text-align:left; margin:20px 0; }
+#scenario-picker.opening-reveal .scenario-masthead { animation:scenarioTitleEntrance 3s cubic-bezier(.22,.75,.25,1) both; }
+#scenario-picker.opening-reveal #scenario-form { animation:scenarioChoicesEntrance 1.15s ease 2.2s both; }
+@keyframes scenarioTitleEntrance {
+    0% {opacity:0; transform:translateY(clamp(55px,20vh,180px));}
+    30%, 55% {opacity:1; transform:translateY(clamp(55px,20vh,180px));}
+    100% {opacity:1; transform:translateY(0);}
+}
+@keyframes scenarioChoicesEntrance {
+    0% {opacity:0; visibility:hidden; transform:translateY(12px);}
+    1% {visibility:visible;}
+    100% {opacity:1; visibility:visible; transform:translateY(0);}
+}
+@media(max-width:650px){
+    #scenario-picker {padding:clamp(30px,10vh,70px) 18px 28px;}
+    .scenario-masthead h1 {font-size:clamp(25px,7vw,40px);letter-spacing:.12em;}
+    .scenario-masthead p {font-size:9px;letter-spacing:.19em;}
+    .scenario-masthead {margin-bottom:32px;}
+}
+@media(prefers-reduced-motion:reduce){
+    #scenario-picker.opening-reveal .scenario-masthead,
+    #scenario-picker.opening-reveal #scenario-form {animation:none;opacity:1;visibility:visible;transform:none;}
+}
+/* POLICY_SELECTION_SCENES_V2 */
+#scenario-picker.policy-cinematic{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px;background:#090b0e;}
+#scenario-picker.policy-cinematic[hidden],#scenario-picker.policy-cinematic [hidden]{display:none!important;}
+#policy-title-scene{width:100%;text-align:center;animation:policyTitleSolo 3.2s ease both;}
+#policy-title-scene h1{font:normal clamp(29px,5.2vw,76px)/1.25 Georgia,serif;letter-spacing:.22em;margin:0;color:#eee8d9;}
+#policy-title-scene p{font:11px/1.6 Arial,sans-serif;letter-spacing:.35em;color:#a89a7b;margin:20px 0 0;}
+@keyframes policyTitleSolo{0%{opacity:0;transform:scale(.98)}22%,72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.015)}}
+#scenario-picker.policy-cinematic #scenario-form{width:min(1000px,100%);max-height:none;overflow:visible;flex:none;margin:auto;padding:0;border:0;background:transparent;text-align:left;color:#e8dfce;}
+#policy-card-scene,#policy-custom-scene{animation:policySceneIn .75s ease both;}
+@keyframes policySceneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.policy-scene-header{text-align:center;margin:0 0 clamp(18px,3vh,30px);}
+#scenario-form .policy-eyebrow{font:10px/1.4 Arial,sans-serif;letter-spacing:.32em;color:#bca477;margin:0 0 13px;}
+#scenario-form .policy-scene-header h2{font:normal clamp(26px,3.4vw,43px)/1.2 Georgia,serif;color:#eee8d9;margin:0;outline:none;}
+#scenario-form .policy-scene-header p:not(.policy-eyebrow){font:normal 14px/1.5 Georgia,serif;color:#b5ab99;margin:10px 0 0;}
+.policy-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+#scenario-form .policy-choice-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;text-align:left;min-width:0;min-height:clamp(112px,17vh,148px);margin:0;padding:clamp(15px,2vw,23px) 42px clamp(15px,2vw,23px) clamp(15px,2vw,23px);background:linear-gradient(120deg,#191b1e,#111316);border:1px solid #514a3d;border-top:1px solid #9b8661;color:#eee8d9;text-transform:none;letter-spacing:normal;transition:border-color .2s,background .2s,transform .2s;}
+#scenario-form .policy-choice-card:hover,#scenario-form .policy-choice-card:focus-visible{background:#28241c;border-color:#c4aa76;transform:translateY(-2px);outline:1px solid #c4aa76;outline-offset:2px;}
+.policy-category{font:9px/1.3 Arial,sans-serif;letter-spacing:.19em;color:#bca477;}
+.policy-choice-card strong{font:normal clamp(19px,2.3vw,28px)/1.2 Georgia,serif;}
+.policy-question{font:normal 14px/1.45 Georgia,serif;color:#c6bdad;}
+.policy-enter-mark{position:absolute;right:18px;top:17px;font:20px/1 Georgia,serif;color:#bca477;}
+#scenario-form .policy-custom-card{grid-column:1/-1;min-height:100px;gap:7px;background:transparent;border-style:dashed;}
+#scenario-form .policy-footnote{text-align:center;font:11px/1.5 Arial,sans-serif;color:#918775;margin:20px 0 0;}
+#policy-custom-scene{width:min(660px,100%);margin:auto;}
+#scenario-form #custom-policy{margin:0 0 20px;text-align:left;}
+#scenario-form #custom-policy label{display:block;color:#d8ccba;}
+#scenario-form .policy-text-button,#scenario-form #scenario-cancel{border:0;background:transparent;letter-spacing:0;text-transform:none;font:14px Georgia,serif;color:#cbb78e;padding:8px 0;margin:0 0 12px;}
+#scenario-form #scenario-cancel{display:block;margin:15px auto 0;}
+#scenario-form #policy-custom-enter{display:block;margin:18px auto 0;background:transparent;border:1px solid #9b8661;color:#eee8d9;padding:13px 25px;}
+#scenario-form #scenario-error:empty{display:none;}
+#scenario-form #scenario-error{text-align:center;}
+#intro-card:not(.speech-bubble) #intro-name,.round-topic,#debate p{overflow-wrap:anywhere;}
+.round-topic{font-size:clamp(16px,2.5vw,28px);line-height:1.45;max-width:780px;margin:20px auto 0;}
+@media(max-width:650px){#scenario-picker.policy-cinematic{padding:14px;}#policy-title-scene h1{letter-spacing:.12em;}#policy-title-scene p{font-size:9px;letter-spacing:.2em;}.policy-card-grid{gap:8px;}#scenario-form .policy-choice-card{min-height:104px;padding:12px 23px 12px 12px;gap:6px;}.policy-choice-card strong{font-size:18px;}.policy-question{font-size:12px;}.policy-category{font-size:8px;letter-spacing:.08em;}.policy-enter-mark{right:8px;top:10px;font-size:15px;}#scenario-form .policy-custom-card{min-height:88px;}.policy-scene-header{margin-bottom:16px;}#scenario-form .policy-footnote{margin-top:12px;}}
+@media(max-height:650px) and (min-width:651px){#scenario-form .policy-choice-card{min-height:88px;padding-top:12px;padding-bottom:12px;gap:5px;}.policy-scene-header{margin-bottom:12px;}#scenario-form .policy-footnote{margin-top:10px;}}
+@media(prefers-reduced-motion:reduce){#policy-title-scene,#policy-card-scene,#policy-custom-scene{animation:none;}#scenario-form .policy-choice-card{transition:none;transform:none;}}
+/* POLICY_REVISION_V1 */
+#revision-dialog textarea {display:block;width:100%;min-height:100px;background:#202328;color:#eee5d5;border:1px solid #625641;padding:12px;font:15px/1.4 Georgia,serif;resize:vertical;margin:10px 0;}
+#revision-current,#revision-note {overflow-wrap:anywhere;}
+#revision-suggestions {display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;}
+#revision-suggestions button {font-size:12px;padding:7px 10px;}
+#policy-version-label {text-align:right;overflow-wrap:anywhere;}
+#revision-history details {margin:12px 0;color:#d7c8ac;}
+#revision-history summary {cursor:pointer;}
+#revision-history article p {overflow-wrap:anywhere;}
+#debate-tools {max-height:calc(100dvh - 135px);overflow-y:auto;}
+/* INSTITUTION_EXCHANGE_V1 */
+#exchange-summary {margin-top:20px;}
+#exchange-summary article {border-left:2px solid #817054;padding:10px 12px;margin:8px 0;background:#1e2226;}
+#exchange-summary article p {margin:6px 0;overflow-wrap:anywhere;}
+#exchange-summary article small {color:#b9af9b;}
+/* INSTITUTION_BEHAVIOUR_V1 */
+#scenario-form .institution-behaviour {margin:4px 0 22px;padding:0 0 12px;border-bottom:1px solid #39362f;}
+#scenario-form .institution-behaviour summary {font:12px/1.5 Arial,sans-serif;color:#bca477;cursor:pointer;}
+#scenario-form .institution-behaviour label {font-size:12px;margin-top:12px;}
+#scenario-form .institution-behaviour small {display:block;color:#a99e89;font:11px/1.5 Arial,sans-serif;margin:8px 0;}
 </style>
 </head>
 
@@ -828,11 +970,53 @@ canvas { display: block; }
 <button id="back" type="button" hidden>BACK</button>
 <button id="skip-debate" type="button">SKIP TO DEBATE</button>
 <nav id="debate-tools" aria-label="Debate controls" hidden>
+    <button id="instant-start" type="button">Instant Debate</button>
+    <button id="collective-start" type="button">Live AI Debate</button>
+    <button id="collective-stop" type="button" hidden>Pause debate</button>
+    <button id="opening-play" type="button">Pause opening</button>
+    <button id="new-development" type="button">Introduce new information</button>
+    <button id="revise-proposal" type="button">Revise the policy</button>
+    <small id="policy-version-label" hidden></small>
+    <button id="position-open" type="button">Discussion summary</button>
     <button id="talk-agents" type="button">Talk to institutional agents</button>
+    <small id="collective-status" role="status"></small>
     <small id="debate-position" aria-live="polite"></small>
 </nav>
 
 
+<dialog id="collective-setup" class="collective-dialog">
+    <h2>Let the institutions debate</h2>
+    <p id="collective-policy"></p>
+    <p>Each institution will state its position and respond to the discussion. The selected AI runs locally on your device.</p>
+    <label for="collective-model">AI model</label>
+    <select id="collective-model"></select>
+    <small id="collective-model-note">The first use may download the selected model. Larger models require more memory.</small>
+    <button type="button" id="collective-confirm">Begin discussion</button>
+    <button type="button" id="collective-cancel">Cancel</button>
+</dialog>
+<dialog id="revision-dialog" class="collective-dialog">
+<form id="revision-form">
+<h2 id="revision-heading"></h2>
+<small>Current proposal</small><p id="revision-current"></p>
+<label for="revision-text" id="revision-label"></label>
+<textarea id="revision-text" maxlength="360" required></textarea>
+<div id="revision-suggestions"></div>
+<p id="revision-note"></p>
+<small id="revision-error" role="status"></small>
+<button type="submit" value="instant">Discuss instantly</button>
+<button type="submit" value="live">Discuss with Live AI</button>
+<button type="button" id="revision-cancel">Cancel</button>
+</form></dialog>
+<dialog id="position-summary" class="collective-dialog">
+    <h2>Discussion summary</h2>
+    <p id="position-policy"></p>
+    <p id="position-overview"></p>
+    <div id="position-groups"></div>
+    <div id="exchange-summary"></div>
+    <div id="revision-history"></div>
+    <small>Positions are illustrative statements, either prepared or AI-generated as labelled. Prepared statements do not adapt to earlier live replies. Custom policy prepared statements are general institutional prompts, not policy-specific findings. These are not independently verified evidence or a council decision. Shared support for a proposal does not imply agreement on every detail.</small>
+    <button type="button" id="position-close">Return to discussion</button>
+</dialog>
 <div id="round-start" aria-hidden="true">
     <div class="round-content">
         <div class="round-eyebrow">POLICY WAR ROOM</div>
@@ -887,6 +1071,7 @@ canvas { display: block; }
     <textarea id="live-question" maxlength="500" required aria-label="Your question" placeholder="Ask this participant anything about the scenario…"></textarea>
         <button type="submit" id="live-send">Ask</button>
         <button type="button" id="live-close">Back</button>
+        <button type="button" id="live-abort" hidden>Cancel live question</button>
     </form>
     <p id="live-status" role="status"></p>
 </section>
@@ -931,11 +1116,47 @@ canvas { display: block; }
 
 
 
+<button id="scenario-change" type="button">CHANGE POLICY</button>
+<section id="scenario-picker" class="policy-cinematic" role="dialog" aria-modal="true" aria-label="Policy War Room">
+<div id="policy-title-scene" aria-label="Policy War Room">
+ <h1>POLICY WAR ROOM</h1><p>A COLLECTIVE DELIBERATION EXPERIENCE</p>
+</div>
+<form id="scenario-form" hidden>
+ <div hidden><select id="scenario-choice"><option value="green">Green Bond Financing</option><option value="housing">Affordable Housing</option><option value="transport">Congestion Pricing</option><option value="water">Water Security</option><option value="custom">Introduce your own policy</option></select><p id="scenario-description"></p></div>
+ <div id="policy-card-scene">
+  <header class="policy-scene-header"><p class="policy-eyebrow">THE DELIBERATION</p><h2 id="policy-scene-heading" tabindex="-1">What should we deliberate today?</h2><p>Choose an issue to bring before the institutions.</p></header>
+  <div class="policy-card-grid">
+   <button type="button" class="policy-choice-card" data-policy="green"><span class="policy-category">PUBLIC FINANCE</span><strong>Green Bond Financing</strong><span class="policy-question">Should the city borrow to improve neighbourhood parks?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
+   <button type="button" class="policy-choice-card" data-policy="housing"><span class="policy-category">HOUSING &amp; EQUITY</span><strong>Affordable Housing</strong><span class="policy-question">Should the city require affordable homes in new private developments?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
+   <button type="button" class="policy-choice-card" data-policy="transport"><span class="policy-category">URBAN MOBILITY</span><strong>Congestion Pricing</strong><span class="policy-question">Should the city charge vehicles to enter its central business district?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
+   <button type="button" class="policy-choice-card" data-policy="water"><span class="policy-category">INFRASTRUCTURE</span><strong>Water Security</strong><span class="policy-question">Should the city increase water tariffs to fund infrastructure improvements?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
+   <button type="button" class="policy-choice-card policy-custom-card" data-policy="custom"><span class="policy-category">OPEN DELIBERATION</span><strong>Introduce your own policy</strong><span class="policy-question">Set the question. Bring your own evidence and institutional perspectives.</span><span class="policy-enter-mark" aria-hidden="true">+</span></button>
+  </div>
+  <p class="policy-footnote">Hypothetical scenarios for exploring institutional perspectives.</p>
+ </div>
+ <div id="policy-custom-scene" hidden>
+  <button id="policy-custom-back" type="button" class="policy-text-button">← All policies</button>
+  <header class="policy-scene-header"><p class="policy-eyebrow">OPEN DELIBERATION</p><h2>Introduce a policy</h2><p>What question should the institutions consider?</p></header>
+  <div id="custom-policy" hidden>
+<label for="custom-question">Policy question</label><textarea id="custom-question" maxlength="240" rows="3" placeholder="Should the city convert its CBD into a pedestrian-only zone?"></textarea>
+<label for="custom-evidence">Additional information (optional)</label><textarea id="custom-evidence" maxlength="1000" rows="3" placeholder="Include relevant facts or explicit assumptions. Unverified information stays labelled as such."></textarea>
+<details><summary>Customize the six institutions (optional)</summary><div id="custom-roles"></div></details>
+</div>
+  <button id="policy-custom-enter" type="submit">Enter War Room</button>
+ </div>
+ <p id="scenario-error" role="alert"></p>
+ <button id="scenario-cancel" type="button" hidden>Return to discussion</button>
+</form></section>
 <script type="module">
 
 import * as THREE from './vendor/three.module.js';
 import {createAgentMemory} from './agents.mjs';
 import {models, liveReply, loadModelCatalogue} from './intelligence/webllm.mjs';
+import {presets, customDefaults, makeScenario, scenarioContent} from './intelligence/scenarios.mjs';
+import {stanceLabels, classifyStance, collectiveQuestion, groupPositions} from './intelligence/collective.mjs';
+import {instantReply} from './intelligence/instant.mjs';
+import {debateOrder,nextInstitutionQuestion,exchangeQuestion,displayStatement} from './intelligence/exchange.mjs';
+import {originalGreen,currentPolicy,previousEntry,reassessmentQuestion,preparedReview,comparison} from './intelligence/revisions.mjs';
 const agentMemory = createAgentMemory();
 
 // ─────────────────────────────
@@ -1196,7 +1417,7 @@ participants.forEach((person, i) => {
 // ─────────────────────────────
 
 
-const introductions = [
+let introductions = [
     {
         name: "Municipal Finance Officer",
         role: "Municipal Finance Officer",
@@ -1238,7 +1459,7 @@ const C = (heading, description, choices) => ({
     type: 'choice', heading, description, choices
 });
 
-const openingArgumentLabels = {
+let openingArgumentLabels = {
     opening: "THE POLICY QUESTION",
     finance: "FISCAL RESPONSIBILITY",
     community: "DISTRIBUTIONAL EQUITY",
@@ -1248,7 +1469,7 @@ const openingArgumentLabels = {
     councilSummary: "PUBLIC INTEREST"
 };
 
-const dramaNodes = {
+let dramaNodes = {
 
 
     opening: L(5,
@@ -1425,7 +1646,7 @@ const dramaHistory = [];
 
 
 
-const consultations = [
+let consultations = [
     {
         label: "Finance",
         perspective: "The city must retain enough financial capacity for other infrastructure.",
@@ -1488,6 +1709,9 @@ const consultations = [
     }
 ];
 
+const greenDefault={introductions, nodes:dramaNodes, labels:openingArgumentLabels, consultations};
+let activeScenario=null;
+let scenarioChoosing=true;
 const title = document.getElementById('title');
 const debate = document.getElementById('debate');
 const card = document.getElementById('intro-card');
@@ -1499,11 +1723,12 @@ const reducedMotion = matchMedia(
 ).matches;
 
 const titleDuration = 2;
-const orbitDuration = reducedMotion ? 1 : 12;
+// FASTER_DELIBERATION_V1
+const orbitDuration = reducedMotion ? 1 : 6;
 const introStart = titleDuration + orbitDuration;
-const speakerDuration = 10;
+const speakerDuration = 5.5;
 const briefingStart = introStart + 6 * speakerDuration;
-const debateStart = briefingStart + 9;
+const debateStart = briefingStart + 6;
 const debateLiveStart = debateStart + 3.6;
 
 
@@ -1537,8 +1762,9 @@ function syncDebateControls(phase) {
     skipDebate.hidden = available;
     const node = dramaNodes[dramaId];
     back.disabled = liveBusy || (!debateConsulting && !dramaHistory.length);
-    next.disabled = liveBusy || (available && (debateConsulting || !(node.next || optionalPaths[dramaId])));
+    next.disabled = liveBusy || (available && (debateConsulting || !(collectiveRoutes.get(dramaId) || node.next || optionalPaths[dramaId])));
     talkAgents.disabled = liveBusy;
+    syncCollectiveControls(available);
     document.getElementById('question-speaker').disabled = liveBusy;
     document.getElementById('cross-question').disabled = liveBusy;
     document.getElementById('debate-position').textContent = debateConsulting
@@ -1556,6 +1782,7 @@ function visibleStatement() {
 }
 function openConsultation(mode, index=-1) {
     if (liveBusy || !debateAvailable()) return;
+    openingPlaying=false;
     const reference = mode === 'any' ? null : visibleStatement();
     if (mode !== 'any' && !reference) return;
     consultAnchor = reference;
@@ -1605,6 +1832,7 @@ clearAnchor.addEventListener('click', () => {
 });
 back.addEventListener('click', () => {
     if (liveBusy) return;
+    openingPlaying=false;
     if (debateConsulting) { leaveConsultation(); return; }
     const prior = dramaHistory.pop();
     if (!prior) return;
@@ -1665,7 +1893,7 @@ function renderConsultation() {
         ? consultations[selectedParticipant].perspective
         : (consultAnchor ? 'Choose which institution should respond to this statement.' : 'Who would you like to speak with?');
 
-    questions.hidden = !selected || Boolean(consultAnchor);
+    questions.hidden = !selected || Boolean(consultAnchor) || policyChanges.length>0;
     returnButton.hidden = false;
     answerBox.hidden = true;
 
@@ -1736,12 +1964,12 @@ function selectParticipant(index) {
         "CONVERSATION",
         introductions[index].name,
         introductions[index].role,
-        consultAnchor ? "What would you like to ask about that statement?" : consultations[index].perspective
+        consultAnchor ? "What would you like to ask about that statement?" : policyChanges.length ? "What would you like to ask about the updated proposal?" : consultations[index].perspective
     );
 }
 
 function askQuestion(index) {
-    if (liveBusy) return;
+    if (liveBusy || policyChanges.length) return;
     if (selectedParticipant >= 0) {
         const p=introductions[selectedParticipant];
         const q=consultations[selectedParticipant].questions[index];
@@ -1821,7 +2049,8 @@ const dramaPanel = document.getElementById('drama-panel');
 function advanceDrama(destination) {
     if (debateConsulting || liveBusy) return;
     const node = dramaNodes[dramaId];
-    const target = destination || node.next || optionalPaths[dramaId];
+    const target = destination || collectiveRoutes.get(dramaId) || node.next || optionalPaths[dramaId];
+    openingChanged=performance.now();
     if (!target || !dramaNodes[target]) return;
     dramaHistory.push({from: dramaId, to: target});
     dramaId = target;
@@ -1984,7 +2213,7 @@ function updateSpeechBubble(activeSpeaker, phase) {
         'argument-tag',
         speaking &&
         phase.startsWith('drama-') &&
-        Boolean(openingArgumentLabels[dramaId])
+        Boolean(openingArgumentLabels[dramaId] || dramaId.startsWith('collective-'))
     );
 
     const interactive = speaking && (phase.startsWith('drama-') || (phase === 'consultation' && consultSpeech?.subtitle !== 'What would you like to ask about that statement?'));
@@ -2232,7 +2461,7 @@ const liveStatus = document.getElementById('live-status');
 let liveBusy = false;
 const guidedMember = document.getElementById('guided-member');
 const guidedQuestions = document.getElementById('guided-questions');
-const roleTitles = ["Municipal Finance Officer", "Environmental Planner", "Public Health Officer", "Water Utility Representative", "Community Representative", "Elected Council Member"];
+let roleTitles = ["Municipal Finance Officer", "Environmental Planner", "Public Health Officer", "Water Utility Representative", "Community Representative", "Elected Council Member"];
 const guidedPrompts = [
     ["Do you agree with their argument?", role => `Do you agree with the ${role}'s latest recorded substantive argument? State your position and a specific reason.`],
     ["What would you challenge?", role => `Which assumption in the ${role}'s latest recorded substantive argument would you challenge, and why?`],
@@ -2312,14 +2541,14 @@ function renderModelCatalogue(){
 async function refreshModelCatalogue(){
     if(catalogueReady||catalogueLoading) return;
     catalogueLoading=true;
-    catalogueStatus.textContent='Loading available model list (no model weights downloaded)…';
+    catalogueStatus.textContent='Loading AI choices…';
     try{
         await loadModelCatalogue();
         catalogueReady=true;
         renderModelCatalogue();
         catalogueStatus.textContent=models.length+' text-model variants available. Hardware compatibility varies.';
     }catch(e){
-        catalogueStatus.textContent='Catalogue unavailable. Initial Llama choices remain visible; reopen Live AI to retry. Model loading still requires WebLLM access.';
+        catalogueStatus.textContent='More AI choices could not be loaded. Reopen the model selector to retry.';
     }finally{catalogueLoading=false;}
 }
 liveModel.addEventListener('change',updateModelInfo);
@@ -2330,6 +2559,7 @@ function syncLiveConsultation(){
 }
 function setLiveBusy(value){
     liveBusy=value;
+    document.getElementById('scenario-change').disabled=value;
     consultPanel.querySelectorAll('button,select,textarea').forEach(el=>el.disabled=value);
     document.getElementById('replay').disabled=value;
     syncDebateControls(debateConsulting ? 'consultation' : currentPhase);
@@ -2340,6 +2570,7 @@ function openLiveForm(){
     refreshGuidedQuestions();liveForm.hidden=false;liveStatus.textContent='';liveQuestion.focus();
 }
 document.getElementById('live-open').addEventListener('click',openLiveForm);
+document.getElementById('live-abort').addEventListener('click',cancelLiveRequest);
 document.getElementById('live-close').addEventListener('click',()=>{liveForm.hidden=true;liveStatus.textContent='';});
 liveForm.addEventListener('submit',async event=>{
     event.preventDefault();
@@ -2354,8 +2585,9 @@ liveForm.addEventListener('submit',async event=>{
     }
     const person=introductions[id];
     setLiveBusy(true);
+    const abortButton=document.getElementById('live-abort');abortButton.hidden=false;abortButton.disabled=false;
     try {
-        const response=await liveReply({agentId:id,question:modelQuestion,history:agentMemory.history,modelId:liveModel.value,onProgress:t=>liveStatus.textContent=t});
+        const response=await requestLive({scenarioOverride:activeScenario?.dossier,scenarioChanges:policyChanges.slice(),agentId:id,question:modelQuestion,history:agentMemory.history,modelId:liveModel.value,onProgress:t=>liveStatus.textContent=t});
         agentMemory.add('Player → '+person.name,modelQuestion,'human');
         agentMemory.add(person.name,response.text,'live');
         liveForm.hidden=true;
@@ -2364,8 +2596,8 @@ liveForm.addEventListener('submit',async event=>{
         consultSpeakUntil=performance.now()+5000;
         showConsultCard('LIVE AI',person.name,person.role,response.text);
         renderConsultation();
-    } catch(e){liveStatus.textContent='Live AI: '+(e.message||String(e))+' You can retry or use the scripted questions.';}
-    finally {setLiveBusy(false);}
+    } catch(e){liveStatus.textContent='Live question not completed. Try again or use the prepared questions.';}
+    finally {abortButton.hidden=true;setLiveBusy(false);}
 });
 
 function showConsultCard(counter, name, role, subtitle) {
@@ -2381,7 +2613,8 @@ function showCard(counter, name, role, subtitle) {
 }
 
 function replay() {
-    if (liveBusy) return;
+    if (liveBusy || scenarioChoosing) return;
+    resetCollective();
     agentMemory.reset();
     liveForm.hidden=true;
     liveStatus.textContent='';
@@ -2426,6 +2659,7 @@ document.getElementById('replay')
     .addEventListener('click', replay);
 
 next.addEventListener('click', () => {
+    if (scenarioChoosing) return;
     const elapsed = (performance.now() - started) / 1000;
 
     if (liveBusy) return;
@@ -2499,6 +2733,7 @@ function animate(now) {
     const dt = Math.min((now - previousFrame) / 1000, 0.1);
     previousFrame = now;
 
+    if (scenarioChoosing) return;
     const elapsed = (now - started) / 1000;
 
     let activeSpeaker = -1;
@@ -2553,6 +2788,7 @@ function animate(now) {
 
     } else if (!debateConsulting) {
 
+        advanceOpeningIfReady(now);
         const node = dramaNodes[dramaId];
         phase = 'drama-' + dramaId;
         if (node.type === 'line') {
@@ -2606,12 +2842,12 @@ function animate(now) {
                 const person = introductions[node.speaker];
 
                 showCard(
-                    openingArgumentLabels[dramaId] || "DEBATE 01 / DELIBERATION",
+                    (policyChanges.length&&(node.policyVersion??0)<policyChanges.length?"EARLIER PROPOSAL / ":"")+(node.origin === "live" ? (node.question?"LIVE AI / PREPARED QUESTION":"LIVE AI / DEBATE") : node.origin === "scripted" && dramaId.startsWith("collective-") ? (node.policyVersion?"INSTANT / PREPARED REVIEW":"INSTANT / PREPARED ARGUMENT") : openingArgumentLabels[dramaId] || "DEBATE 01 / DELIBERATION"),
                     person.name,
                     person.role,
                     node.text
                 );
-                agentMemory.add(person.name, node.text, "scripted", dramaId);
+                agentMemory.add(person.name, node.text, node.origin || "scripted", dramaId);
 
             } else {
 
@@ -2634,9 +2870,9 @@ function animate(now) {
 
             showCard(
                 "POLICY BRIEFING",
-                "Neighbourhood Park Improvement",
-                "Municipal Green Bond Proposal",
-                "The city proposes a green bond to improve parks in an underserved neighbourhood."
+                (activeScenario?.key === "custom" ? activeScenario.question : activeScenario?.title) || "Neighbourhood Park Improvement",
+                activeScenario ? "Policy proposal" : "Municipal Green Bond Proposal",
+                activeScenario?.brief || "The city proposes a green bond to improve parks in an underserved neighbourhood."
             );
 
         } else if (phase === "debate-intro") {
@@ -2648,9 +2884,9 @@ function animate(now) {
 
             showCard(
                 "DEBATE 01 / COMPLETE",
-                "The Financing Question",
+                activeScenario?.question || "The Financing Question",
                 "DELIBERATION",
-                "How can the city finance park improvements responsibly?"
+                activeScenario ? "Explore the institutional arguments and alternatives." : "How can the city finance park improvements responsibly?"
             );
 
             next.disabled = true;
@@ -2722,6 +2958,335 @@ function animate(now) {
     renderer.render(scene, camera);
 }
 
+// Collective debate state is session-local and reset with a new policy.
+const collectiveStart=document.getElementById('collective-start');
+const instantStart=document.getElementById('instant-start');
+let roundMode='instant', requestController=null;
+// Abort the active request, including loading, rather than waiting for its promise.
+function cancelLiveRequest(){requestController?.abort();}
+async function requestLive(options){
+ const controller=new AbortController();requestController=controller;
+ let timer;
+ const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),90000);};
+ arm();
+ try{return await liveReply({...options,signal:controller.signal,onProgress:t=>{if(!controller.signal.aborted){arm();options.onProgress(t);}}});}
+ finally{clearTimeout(timer);if(requestController===controller)requestController=null;}
+}
+
+const collectiveStop=document.getElementById('collective-stop');
+const openingPlay=document.getElementById('opening-play');
+const positionOpen=document.getElementById('position-open');
+const collectiveStatus=document.getElementById('collective-status');
+const collectiveSetup=document.getElementById('collective-setup');
+const collectiveModel=document.getElementById('collective-model');
+const positionSummary=document.getElementById('position-summary');
+let openingPlaying=true,openingChanged=0,collectiveRunning=false,collectiveStopRequested=false,collectiveRound=0;
+let collectiveEntries=[];
+let generatedIds=[];
+const collectiveRoutes=new Map();
+const basePolicy=()=>activeScenario?.question||originalGreen;
+let policyChanges=[],roundArchive=[],roundVersion=0,revisionKind='development';
+const policyQuestion=()=>currentPolicy(basePolicy(),policyChanges);
+const revisionDialog=document.getElementById('revision-dialog');
+const revisionText=document.getElementById('revision-text');
+const revisionLabel=document.getElementById('policy-version-label');
+const developmentButton=document.getElementById('new-development');
+const reviseButton=document.getElementById('revise-proposal');
+function updateVersionLabel(){revisionLabel.hidden=!policyChanges.length;revisionLabel.textContent=policyChanges.length?'Proposal discussion · update '+policyChanges.length:'';}
+function openRevision(kind){
+ if(liveBusy||scenarioChoosing||revisionDialog.open||!debateAvailable())return;
+ if(debateConsulting)leaveConsultation();
+ openingPlaying=false;syncCollectiveControls(true);revisionKind=kind;
+ document.getElementById('revision-heading').textContent=kind==='revision'?'Revise the proposal':'What has changed?';
+ document.getElementById('revision-current').textContent=policyQuestion();
+ document.getElementById('revision-label').textContent=kind==='revision'?'Enter the complete replacement policy question or proposal.':'Describe a new hypothetical condition.';
+ revisionText.value=kind==='revision'?policyQuestion().slice(0,360):'';
+ document.getElementById('revision-note').textContent=kind==='revision'?'The previous proposal and its positions remain on record.':'This is an assumption for the simulation, not verified real-world evidence.';
+ document.getElementById('revision-error').textContent='';
+ const suggestions=document.getElementById('revision-suggestions');suggestions.replaceChildren();
+ if(kind==='development')for(const t of ['Implementation costs increase.','Funding becomes less certain.','Residents request stronger protections.']){const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{revisionText.value=t;revisionText.focus();});suggestions.appendChild(b);}
+ revisionDialog.showModal();revisionText.focus();
+}
+developmentButton.addEventListener('click',()=>openRevision('development'));
+reviseButton.addEventListener('click',()=>openRevision('revision'));
+document.getElementById('revision-cancel').addEventListener('click',()=>revisionDialog.close());
+document.getElementById('revision-form').addEventListener('submit',event=>{
+ event.preventDefault();if(liveBusy||scenarioChoosing)return;
+ const text=revisionText.value.trim().replace(/\s+/g,' ');if(!text)return;
+ const error=document.getElementById('revision-error');
+ if(policyChanges.length>=12){error.textContent='This session has reached 12 updates. Start a new policy to continue experimenting.';return;}
+ if(revisionKind==='revision'&&text===policyQuestion()){error.textContent='Change the proposal before starting a new discussion.';return;}
+ const change={kind:revisionKind,text};policyChanges.push(change);
+ agentMemory.add('Player', (change.kind==='revision'?'Revised proposal: ':'New hypothetical development: ')+text,'human');
+ // Do not carry forward votes or prepared positions as if they apply to the new proposal.
+ collectiveEntries=[];roundVersion=policyChanges.length;
+ revisionDialog.close();updateVersionLabel();
+ collectiveStatus.textContent='Conditions updated. Earlier positions remain on record.';
+ if(event.submitter?.value==='live')collectiveStart.click();else void runCollective('instant');
+});
+function addRevisionHistory(){
+ const host=document.getElementById('revision-history');host.replaceChildren();
+ if(!policyChanges.length)return;
+ const heading=document.createElement('h3');heading.textContent='How positions evolved';host.appendChild(heading);
+ const note=document.createElement('p');note.textContent='Compare recorded round statements across updates. Individual questions remain in the notebook; they are not automatically classified as policy positions. A different category is not proof that the update caused the change.';host.appendChild(note);
+ for(let i=0;i<introductions.length;i++){
+  const earlier=previousEntry(roundArchive,i,policyChanges.length);
+  const current=collectiveEntries.find(e=>e.id===i);
+  const item=document.createElement('details');const label=document.createElement('summary');label.textContent=introductions[i].role+' — '+(current?.text&&!current.reviewOnly?stanceLabels[current.stance]:'Not reassessed');item.appendChild(label);
+  for(const [name,entry] of [['Earlier',earlier],['Current',current]]){
+   const article=document.createElement('article'),strong=document.createElement('strong'),text=document.createElement('p');
+   strong.textContent=name+(entry?.origin?' · '+(entry.origin==='live'?'Live AI':'Prepared'):'')+(entry&&name==='Earlier'?' · Update '+entry.version:'');
+   text.textContent=entry?.text||'No statement recorded.';article.append(strong,text);item.appendChild(article);
+  }
+  const status=document.createElement('small');status.textContent=comparison(earlier,current);item.appendChild(status);host.appendChild(item);
+ }
+ const timeline=document.createElement('details');const label=document.createElement('summary');label.textContent='Proposal and scenario history';timeline.appendChild(label);
+ const original=document.createElement('p');original.textContent='Original proposal: '+basePolicy();timeline.appendChild(original);
+ policyChanges.forEach((change,i)=>{const text=document.createElement('p');text.textContent='Update '+(i+1)+' · '+(change.kind==='revision'?'Revised proposal: ':'Hypothetical development: ')+change.text;timeline.appendChild(text);});
+ for(const record of roundArchive){const d=document.createElement('details');const s=document.createElement('summary');s.textContent='Round '+record.round+' · update '+record.version;d.appendChild(s);for(const entry of record.entries){if(!entry.text)continue;const t=document.createElement('p');t.textContent=entry.role+' · '+(entry.origin==='live'?'Live AI':'Prepared')+': '+entry.text;d.appendChild(t);}timeline.appendChild(d);}
+ host.appendChild(timeline);
+}
+function isOpeningNode(){
+ return dramaId==='opening'||(activeScenario ? /^position-\d+$/.test(dramaId) : ['finance','community','environment','health','water','councilSummary'].includes(dramaId));
+}
+function resetCollective(){
+ for(const id of generatedIds) delete dramaNodes[id];
+ // The green default object persists across scenarios. Remove any old live nodes there too.
+ for(const id of Object.keys(greenDefault.nodes))if(id.startsWith('collective-'))delete greenDefault.nodes[id];
+ generatedIds=[];collectiveRoutes.clear();collectiveEntries=[];collectiveRound=0;collectiveRunning=false;collectiveStopRequested=false;
+ policyChanges=[];roundArchive=[];roundVersion=0;updateVersionLabel();if(revisionDialog.open)revisionDialog.close();
+ openingPlaying=true;openingChanged=performance.now();collectiveStatus.textContent='';
+ if(collectiveSetup.open)collectiveSetup.close();if(positionSummary.open)positionSummary.close();
+}
+function syncCollectiveControls(available){
+ collectiveStart.disabled=liveBusy;collectiveStart.textContent='Live AI Debate';
+ instantStart.disabled=liveBusy&&(!collectiveRunning||roundMode==='instant'||collectiveStopRequested);
+ instantStart.textContent=collectiveRunning&&roundMode==='live'?'Switch to Instant':'Instant Debate';
+ instantStart.hidden=debateConsulting;
+ collectiveStop.hidden=!collectiveRunning;collectiveStop.disabled=collectiveStopRequested;
+ openingPlay.hidden=!available||debateConsulting||!isOpeningNode()||collectiveRunning;
+ openingPlay.disabled=liveBusy;openingPlay.textContent=openingPlaying?'Pause opening':'Play opening';
+ positionOpen.disabled=liveBusy;
+ developmentButton.disabled=liveBusy||!available;reviseButton.disabled=liveBusy||!available;
+}
+function advanceOpeningIfReady(now){
+ if(!openingPlaying||liveBusy||debateConsulting||!isOpeningNode())return;
+ if(currentPhase!=='drama-'+dramaId){openingChanged=now;return;}
+ const node=dramaNodes[dramaId];
+ if(now-openingChanged<Math.max(3000,(node.text?.length||0)*25))return;
+ if(node.next && (activeScenario ? /^position-\d+$/.test(node.next) : ['finance','community','environment','health','water','councilSummary'].includes(node.next))){advanceDrama();}
+ else {openingPlaying=false;collectiveStatus.textContent='Opening positions heard. Starting prepared counterarguments…';syncCollectiveControls(true);if(!collectiveRound)void runCollective('instant');}
+}
+openingPlay.addEventListener('click',()=>{openingPlaying=!openingPlaying;openingChanged=performance.now();syncCollectiveControls(true);});
+function copyCollectiveModels(){
+ const selected=collectiveModel.value||liveModel.value;
+ collectiveModel.replaceChildren(...Array.from(liveModel.children,x=>x.cloneNode(true)));
+ if(Array.from(collectiveModel.options).some(x=>x.value===selected))collectiveModel.value=selected;
+}
+collectiveStart.addEventListener('click',async()=>{
+ if(liveBusy||scenarioChoosing)return;
+ openingPlaying=false;syncCollectiveControls(true);
+ document.getElementById('collective-policy').textContent=policyQuestion();
+ collectiveModel.value='';copyCollectiveModels();collectiveSetup.showModal();
+ await refreshModelCatalogue();if(collectiveSetup.open)copyCollectiveModels();
+});
+document.getElementById('collective-cancel').addEventListener('click',()=>collectiveSetup.close());
+collectiveStop.addEventListener('click',()=>{collectiveStopRequested=true;collectiveStop.disabled=true;cancelLiveRequest();collectiveStatus.textContent='Pausing discussion…';});
+instantStart.addEventListener('click',()=>{
+ if(collectiveRunning&&roundMode==='live'){roundMode='instant';cancelLiveRequest();syncCollectiveControls(true);collectiveStatus.textContent='Continuing with prepared arguments…';}
+ else if(!liveBusy)void runCollective('instant');
+});
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function runCollective(mode='live'){
+ if(liveBusy||scenarioChoosing||(mode==='live'&&!collectiveModel.value))return;
+ roundMode=mode;
+ const modelId=collectiveModel.value;
+ if(mode==='live'){liveModel.value=modelId;updateModelInfo();if(collectiveSetup.open)collectiveSetup.close();}
+ if(debateConsulting)leaveConsultation();
+ openingPlaying=false;
+ // The original route remains reachable after the generated branch, and Back retains actual traversal.
+ const source=dramaId;const continuation=policyChanges.length?null:(dramaNodes[source].next||optionalPaths[source]||null);
+ collectiveRound++;const round=collectiveRound;roundVersion=policyChanges.length;collectiveEntries=introductions.map((p,i)=>({id:i,role:p.role,stance:'pending',text:'',reference:null}));
+ collectiveRunning=true;collectiveStopRequested=false;setLiveBusy(true);
+ let previous=null;let previousNode=null;let failed=false;let readUntil=0;
+ const order=debateOrder(activeScenario?.key||'green');
+ try{
+  for(const [turn,seat] of order.entries()){
+   const entry=collectiveEntries[seat];
+   const incoming=previous?.question||null;
+   if(collectiveStopRequested)break;
+   let response,origin='scripted';
+   if(roundMode==='live'){
+    collectiveStatus.textContent=entry.role+' is considering the discussion…';
+    try{
+     response=await requestLive({scenarioOverride:activeScenario?.dossier,scenarioChanges:policyChanges.slice(),agentId:entry.id,question:exchangeQuestion(incoming,previous,policyChanges.length?previousEntry(roundArchive,entry.id,roundVersion):null,policyChanges.length?reassessmentQuestion(previous,previousEntry(roundArchive,entry.id,roundVersion)):collectiveQuestion(previous,round)),history:agentMemory.history,modelId,onProgress:t=>{if(!collectiveStopRequested&&roundMode==='live')collectiveStatus.textContent=t;}});
+     origin='live';
+    }catch(e){
+     if(collectiveStopRequested)break;
+     if(roundMode==='live'){roundMode='instant';collectiveStatus.textContent='Live response unavailable. Continuing with prepared arguments.';syncCollectiveControls(true);}
+    }
+   }
+   if(collectiveStopRequested)break;
+   if(roundMode==='instant'){response={text:(policyChanges.length?preparedReview(activeScenario?.key||'green',entry.id,policyChanges.at(-1).kind,entry.role):instantReply(activeScenario?.key||'green',entry.id))};origin='scripted';}
+   while(!collectiveStopRequested&&performance.now()<readUntil)await delay(Math.min(80,Math.max(0,readUntil-performance.now())));
+   if(collectiveStopRequested)break;
+   // A switch during reading discards the unseen generated response.
+   if(roundMode==='instant'&&origin==='live'){response={text:(policyChanges.length?preparedReview(activeScenario?.key||'green',entry.id,policyChanges.at(-1).kind,entry.role):instantReply(activeScenario?.key||'green',entry.id))};origin='scripted';}
+   entry.text=response.text;entry.origin=origin;entry.reviewOnly=origin==='scripted'&&policyChanges.length>0;entry.stance=entry.reviewOnly?'unclear':classifyStance(entry.text);entry.reference=origin==='live'&&previous?{...previous}:null;
+   entry.incoming=incoming;
+   entry.question=nextInstitutionQuestion(activeScenario?.key||'green',entry.id,order[turn+1],introductions[order[turn+1]]?.role,policyChanges.length>0);
+   const spoken=displayStatement(entry.text,entry.question);
+   const id='collective-'+round+'-'+entry.id;generatedIds.push(id);
+   dramaNodes[id]={type:'line',speaker:entry.id,text:spoken,next:continuation,origin,policyVersion:roundVersion,question:entry.question};
+   if(previousNode)dramaNodes[previousNode].next=id;
+   else collectiveRoutes.set(source,id);
+   dramaHistory.push({from:dramaId,to:id});dramaId=id;currentPhase='';previousNode=id;
+   agentMemory.add(entry.role,spoken,origin,id);
+   previous={role:entry.role,text:entry.text,question:entry.question};
+   collectiveStatus.textContent=(origin==='live'?'Live AI':'Instant · prepared')+' · '+(turn+1)+' of '+collectiveEntries.length+' institutions heard';
+   // Start the next model call immediately, not after a fixed display delay.
+   readUntil=performance.now()+Math.max(1800,spoken.length*23);
+  }
+  // Keep the last statement readable before the summary covers it.
+  while(!collectiveStopRequested&&performance.now()<readUntil)await delay(Math.min(80,Math.max(0,readUntil-performance.now())));
+ }finally{
+  roundArchive.push({round,version:roundVersion,entries:collectiveEntries.map(e=>({...e}))});
+  collectiveRunning=false;setLiveBusy(false);
+  collectiveStatus.textContent=collectiveStopRequested?'Round paused. Question any institution or start another round.':'Round complete. Explore the discussion summary or question any institution.';
+  syncCollectiveControls(true);if(!collectiveStopRequested&&!failed)showPositionSummary();
+ }
+}
+document.getElementById('collective-confirm').addEventListener('click',()=>void runCollective());
+function showPositionSummary(){
+ document.getElementById('position-policy').textContent=policyQuestion()+(policyChanges.length?' — Update '+policyChanges.length+' · '+(policyChanges.at(-1).kind==='development'?policyChanges.at(-1).text:'Revised proposal'):'');
+ const groups=document.getElementById('position-groups');groups.replaceChildren();
+ const overview=document.getElementById('position-overview');
+ if(!collectiveEntries.length&&policyChanges.length){
+  overview.textContent='The conditions have changed. No institution has yet reassessed the current proposal.';
+ }else if(!collectiveEntries.length){
+  overview.textContent='No debate round has taken place. Here are the positions heard so far; support or opposition has not yet been established.';
+  for(const p of introductions){const remarks=agentMemory.history.filter(e=>e.speaker===p.role);const article=document.createElement('article');const label=document.createElement('strong');label.textContent=p.role;const text=document.createElement('p');text.textContent=remarks.at(-1)?.text||'Not heard yet.';article.append(label,text);groups.appendChild(article);}
+ }else{
+  const by=groupPositions(collectiveEntries);
+  const count=k=>by[k].length;
+  const assessed=count('support')+count('conditional')+count('oppose')+count('evidence');
+  overview.textContent=(collectiveEntries.some(e=>e.origin==='live')?(collectiveEntries.some(e=>e.origin==='scripted')?'Mixed round ':'Live round '):'Instant round ')+collectiveRound+' · '+assessed+' of 6 institutions gave an explicit position. '+count('support')+' support, '+count('conditional')+' conditional support, '+count('oppose')+' oppose, '+count('evidence')+' need more evidence. '+(count('unclear')+count('failed')+count('pending'))+' unresolved or not heard.';
+  for(const [stance,entries] of Object.entries(by)){
+   if(!entries.length)continue;
+   const heading=document.createElement('h3');heading.textContent=stance==='unclear'&&entries.some(e=>e.reviewOnly)?'Prepared reviews / unclear positions':stanceLabels[stance];groups.appendChild(heading);
+   for(const e of entries){const article=document.createElement('article');const label=document.createElement('strong');label.textContent=e.role+(e.origin==='live'?' · Live AI':e.origin==='scripted'?' · Prepared':'');const text=document.createElement('p');text.textContent=e.text||e.error||'No statement in this round.';article.append(label,text);
+    if(e.reference){const ref=document.createElement('small');ref.textContent='Invited to respond to '+e.reference.role+': “'+e.reference.text+'”';article.appendChild(ref);}
+    groups.appendChild(article);
+   }
+  }
+ }
+ const exchangeHost=document.getElementById('exchange-summary');exchangeHost.replaceChildren();
+ const heard=collectiveEntries.filter(e=>e.question);
+ if(heard.length){
+  const heading=document.createElement('h3');heading.textContent='Questions between institutions';exchangeHost.appendChild(heading);
+  const note=document.createElement('small');note.textContent='Prepared questions guide the discussion. Live answers respond to the question; prepared statements illustrate relevant institutional concerns.';exchangeHost.appendChild(note);
+  for(const e of heard){
+   const answer=collectiveEntries.find(a=>a.id===e.question.to&&a.incoming?.from===e.id&&a.text);
+   const article=document.createElement('article');const label=document.createElement('strong');label.textContent=e.role+' → '+e.question.role;
+   const q=document.createElement('p');q.textContent=e.question.text;
+   const a=document.createElement('p');a.textContent=answer?(answer.origin==='live'?'Live response: ':'Prepared perspective: ')+answer.text:'Not answered in this round.';
+   article.append(label,q,a);exchangeHost.appendChild(article);
+  }
+ }
+ addRevisionHistory();
+ if(!positionSummary.open)positionSummary.showModal();
+}
+positionOpen.addEventListener('click',()=>{openingPlaying=false;syncCollectiveControls(true);showPositionSummary();});
+document.getElementById('position-close').addEventListener('click',()=>positionSummary.close());
+// Scenario switch does not reload or unload the already selected AI model.
+const picker=document.getElementById('scenario-picker');
+const scenarioChoice=document.getElementById('scenario-choice');
+const scenarioCancel=document.getElementById('scenario-cancel');
+const scenarioError=document.getElementById('scenario-error');
+const customRoles=document.getElementById('custom-roles');
+let pickerOpenedAt=performance.now();
+let hasEntered=false;
+const policyTitleScene=document.getElementById('policy-title-scene');
+const policyForm=document.getElementById('scenario-form');
+const policyCardScene=document.getElementById('policy-card-scene');
+const policyCustomScene=document.getElementById('policy-custom-scene');
+const policyHeading=document.getElementById('policy-scene-heading');
+function showPolicyCards(focus=true){
+ policyTitleScene.hidden=true;policyForm.hidden=false;
+ policyCardScene.hidden=false;policyCustomScene.hidden=true;
+ picker.scrollTop=0;scenarioError.textContent='';
+ if(focus)policyHeading.focus({preventScroll:true});
+}
+function showCustomPolicy(){
+ policyCardScene.hidden=true;policyCustomScene.hidden=false;
+ scenarioChoice.value='custom';updateScenarioForm();picker.scrollTop=0;
+ document.getElementById('custom-question').focus({preventScroll:true});
+}
+for(const button of document.querySelectorAll('[data-policy]')){
+ button.addEventListener('click',()=>{
+  scenarioChoice.value=button.dataset.policy;updateScenarioForm();
+  if(button.dataset.policy==='custom'){showCustomPolicy();return;}
+  policyForm.requestSubmit();
+ });
+}
+document.getElementById('policy-custom-back').addEventListener('click',()=>{showPolicyCards();});
+// A standalone title scene plays once, then gives way to the cards.
+const titleReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(()=>{if(scenarioChoosing&&!hasEntered)showPolicyCards();},titleReduced?100:3200);
+customDefaults.forEach((r,i)=>{
+ const l=document.createElement('label');l.textContent='Institution '+(i+1);l.htmlFor='custom-role-'+i;
+ const input=document.createElement('input');input.id='custom-role-'+i;input.value=r.role;input.maxLength=60;
+ const m=document.createElement('label');m.textContent='Responsibility';m.htmlFor='custom-mandate-'+i;
+ const mandate=document.createElement('textarea');mandate.id='custom-mandate-'+i;mandate.value=r.mandate;mandate.maxLength=180;mandate.rows=2;
+ const settings=document.createElement('details');settings.className='institution-behaviour';
+ const summary=document.createElement('summary');summary.textContent='Behaviour (optional)';settings.appendChild(summary);
+ function addPreference(id,label,choices){
+  const caption=document.createElement('label');caption.htmlFor=id;caption.textContent=label;
+  const select=document.createElement('select');select.id=id;
+  choices.forEach(([value,text])=>{const o=document.createElement('option');o.value=value;o.textContent=text;select.appendChild(o);});
+  settings.append(caption,select);return select;
+ }
+ addPreference('custom-risk-'+i,'Approach to uncertainty',[['default','Institutional default'],['cautious','Cautious — require safeguards'],['balanced','Balanced — weigh trade-offs'],['exploratory','Exploratory — consider small experiments']]);
+ addPreference('custom-compromise-'+i,'Approach to compromise',[['default','Institutional default'],['principled','Protect essential requirements'],['conditional','Consider conditional alternatives'],['flexible','Actively seek common ground']]);
+ const focusLabel=document.createElement('label');focusLabel.htmlFor='custom-priority-'+i;focusLabel.textContent='Additional priority (optional)';
+ const priority=document.createElement('input');priority.id='custom-priority-'+i;priority.maxLength=140;priority.placeholder='e.g. Protect low-income households';
+ const note=document.createElement('small');note.textContent='These preferences guide Live AI. Instant Debate remains prepared and does not adapt to them.';
+ settings.append(focusLabel,priority,note);
+ customRoles.append(l,input,m,mandate,settings);
+});
+function updateScenarioForm(){
+ const key=scenarioChoice.value;
+ document.getElementById('custom-policy').hidden=key!=='custom';
+ document.getElementById('scenario-description').textContent=key==='green'?'Should the city borrow to improve neighbourhood parks?':key==='custom'?'Define a question and optionally edit the institutional responsibilities.':presets[key].question;
+ scenarioError.textContent='';
+}
+scenarioChoice.addEventListener('change',updateScenarioForm);
+document.getElementById('scenario-change').addEventListener('click',()=>{
+ if(liveBusy||scenarioChoosing)return;
+ pickerOpenedAt=performance.now();scenarioChoosing=true;picker.hidden=false;scenarioCancel.hidden=!hasEntered;
+ scenarioChoice.value=activeScenario?.key||'green';updateScenarioForm();showPolicyCards();
+});
+scenarioCancel.addEventListener('click',()=>{
+ if(!hasEntered)return;
+ started+=performance.now()-pickerOpenedAt;previousFrame=performance.now();scenarioChoosing=false;picker.hidden=true;
+});
+document.getElementById('scenario-form').addEventListener('submit',event=>{
+ event.preventDefault();if(liveBusy)return;
+ try{
+  const selected=makeScenario(scenarioChoice.value,{question:document.getElementById('custom-question').value,evidence:document.getElementById('custom-evidence').value,roles:customDefaults.map((_,i)=>({role:document.getElementById('custom-role-'+i).value,mandate:document.getElementById('custom-mandate-'+i).value,behaviour:{risk:document.getElementById('custom-risk-'+i).value,compromise:document.getElementById('custom-compromise-'+i).value,priority:document.getElementById('custom-priority-'+i).value}}))});
+  if(hasEntered && !confirm('Start a new policy? The current discussion history will be cleared.'))return;
+  const content=selected?scenarioContent(selected):greenDefault;
+  activeScenario=selected;introductions=content.introductions;dramaNodes=content.nodes;openingArgumentLabels=content.labels;consultations=content.consultations;
+  roleTitles=introductions.map(p=>p.role);
+  document.querySelector('#debate p').textContent=(selected?.key==='custom'?selected.question:selected?.title)||'Green Bond Financing — Neighbourhood Park Improvement';
+  document.querySelector('.round-stage').textContent=selected?.key==='custom'?'THE QUESTION BEFORE THE ROOM':selected?selected.title.toUpperCase():'SHOULD THE CITY BORROW?';
+  document.querySelector('.round-topic').textContent=selected?.question||'Green bond financing for neighbourhood park improvements';
+  hasEntered=true;scenarioChoosing=false;picker.hidden=true;previousFrame=performance.now();replay();
+  // The masthead has already been shown: continue directly to the camera orbit.
+  started -= titleDuration * 1000 + 1;
+  title.style.opacity='0';
+ }catch(e){scenarioError.textContent=e.message;}
+});
 requestAnimationFrame(animate);
 
 window.addEventListener('resize', () => {

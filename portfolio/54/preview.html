@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy War Room — Preview V0.1</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #090b0e;
+    color: #eee8d9;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+canvas { display: block; }
+
+#title {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #090b0e;
+    transition: opacity 1.5s;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#title h1 {
+    font-size: clamp(28px, 5vw, 76px);
+    letter-spacing: 0.22em;
+    font-weight: normal;
+    text-align: center;
+}
+
+#title p {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 0.35em;
+    color: #a89a7b;
+}
+
+#debate {
+    position: fixed;
+    bottom: 8%;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1.5s;
+    pointer-events: none;
+}
+
+#debate h2 {
+    font-weight: normal;
+    font-size: 28px;
+    letter-spacing: 0.2em;
+}
+
+#debate p {
+    color: #c1b59c;
+    font-size: 15px;
+}
+
+#replay {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #15171c;
+    color: #c7bda6;
+    border: 1px solid #454139;
+    padding: 10px 18px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    z-index: 20;
+}
+
+#version {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 0.15em;
+    color: #8d897e;
+}
+</style>
+</head>
+
+<body>
+
+<div id="title">
+    <p>PROJECT 54</p>
+    <h1>POLICY WAR ROOM</h1>
+    <p>A COLLECTIVE DELIBERATION EXPERIENCE</p>
+</div>
+
+<div id="debate">
+    <h2>DEBATE 01</h2>
+    <p>Green Bond Financing — Neighbourhood Park Improvement</p>
+</div>
+
+<div id="version">VISUAL PREVIEW / V0.1</div>
+<button id="replay">REPLAY INTRO</button>
+
+<script type="module">
+
+import * as THREE from './vendor/three.module.js';
+
+// ─────────────────────────────
+// SCENE
+// ─────────────────────────────
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x090b0e);
+scene.fog = new THREE.Fog(0x090b0e, 8, 20);
+
+const camera = new THREE.PerspectiveCamera(
+    45, innerWidth / innerHeight, 0.1, 50
+);
+
+const renderer = new THREE.WebGLRenderer({
+    antialias: true
+});
+
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.35;
+
+document.body.appendChild(renderer.domElement);
+
+// ─────────────────────────────
+// MATERIALS AND GEOMETRY
+// ─────────────────────────────
+
+function material(color, roughness = 0.8) {
+    return new THREE.MeshStandardMaterial({
+        color, roughness
+    });
+}
+
+function mesh(geometry, mat, parent, x=0, y=0, z=0) {
+    const object = new THREE.Mesh(geometry, mat);
+    object.position.set(x, y, z);
+    object.castShadow = true;
+    object.receiveShadow = true;
+    parent.add(object);
+    return object;
+}
+
+function box(w, h, d, mat, parent, x, y, z) {
+    return mesh(
+        new THREE.BoxGeometry(w, h, d),
+        mat, parent, x, y, z
+    );
+}
+
+function sphere(r, mat, parent, x, y, z) {
+    return mesh(
+        new THREE.SphereGeometry(r, 20, 16),
+        mat, parent, x, y, z
+    );
+}
+
+function limb(parent, start, end, radius, mat) {
+    const a = new THREE.Vector3(...start);
+    const b = new THREE.Vector3(...end);
+    const direction = b.clone().sub(a);
+
+    const object = mesh(
+        new THREE.CylinderGeometry(
+            radius, radius,
+            direction.length(), 12
+        ),
+        mat, parent
+    );
+
+    object.position.copy(a.clone().add(b).multiplyScalar(0.5));
+
+    object.quaternion.setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        direction.normalize()
+    );
+
+    return object;
+}
+
+// ─────────────────────────────
+// ROOM AND LIGHTING
+// ─────────────────────────────
+
+box(30, 0.15, 30, material(0x14171a),
+    scene, 0, -0.08, 0);
+
+scene.add(new THREE.HemisphereLight(
+    0xaab5c8, 0x25201a, 1.5
+));
+
+const spotlight = new THREE.SpotLight(
+    0xffe1b3, 100, 18, Math.PI / 4, 0.65
+);
+
+spotlight.position.set(0, 6, 0);
+spotlight.castShadow = true;
+spotlight.shadow.mapSize.set(2048, 2048);
+scene.add(spotlight);
+scene.add(spotlight.target);
+
+const fill = new THREE.DirectionalLight(0x8099ba, 1.5);
+fill.position.set(4, 4, -3);
+scene.add(fill);
+
+// ─────────────────────────────
+// CENTRAL TABLE
+// ─────────────────────────────
+
+const wood = material(0x39261c);
+const felt = material(0x263f37);
+const chairMaterial = material(0x292c31);
+
+mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.14, 96),
+    wood, scene, 0, 0.95, 0);
+
+mesh(new THREE.CylinderGeometry(1.64, 1.64, 0.025, 96),
+    felt, scene, 0, 1.032, 0);
+
+mesh(new THREE.CylinderGeometry(0.25, 0.55, 0.9, 40),
+    wood, scene, 0, 0.45, 0);
+
+mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.1, 48),
+    wood, scene, 0, 0.06, 0);
+
+// ─────────────────────────────
+// SIX PARTICIPANTS
+// ─────────────────────────────
+
+const participants = [
+    { role: 'Finance Officer', skin: 0xb98261, suit: 0x303c50 },
+    { role: 'Environmental Planner', skin: 0xdfad89, suit: 0x52634e },
+    { role: 'Public Health Officer', skin: 0x80533d, suit: 0x6a5351 },
+    { role: 'Water Utility Representative', skin: 0xc48e70, suit: 0x48535b },
+    { role: 'Community Representative', skin: 0x986447, suit: 0x756448 },
+    { role: 'Council Member', skin: 0xe0b69b, suit: 0x40434d }
+];
+
+const heads = [];
+
+participants.forEach((person, i) => {
+
+    const angle = i * Math.PI * 2 / 6;
+    const radius = 2.25;
+
+    const group = new THREE.Group();
+
+    group.position.set(
+        Math.sin(angle) * radius,
+        0,
+        Math.cos(angle) * radius
+    );
+
+    group.rotation.y = angle + Math.PI;
+    scene.add(group);
+
+    const skin = material(person.skin);
+    const suit = material(person.suit);
+    const trousers = material(0x24272e);
+    const shoes = material(0x111214);
+    const hair = material(i === 5 ? 0x88817a : 0x302722);
+
+    // Chair
+    box(0.58, 0.1, 0.6, chairMaterial,
+        group, 0, 0.48, -0.08);
+
+    box(0.58, 0.68, 0.10, chairMaterial,
+        group, 0, 0.88, -0.38);
+
+    for (const x of [-0.23, 0.23]) {
+        for (const z of [-0.28, 0.15]) {
+            box(0.06, 0.45, 0.06, chairMaterial,
+                group, x, 0.225, z);
+        }
+    }
+
+    // Seated lower body
+    for (const x of [-0.13, 0.13]) {
+        limb(group, [x, 0.60, 0], [x, 0.56, 0.38],
+            0.11, trousers);
+
+        limb(group, [x, 0.56, 0.38], [x, 0.13, 0.38],
+            0.085, trousers);
+
+        box(0.17, 0.12, 0.28, shoes,
+            group, x, 0.08, 0.46);
+    }
+
+    // Torso
+    const torso = sphere(1, suit, group, 0, 0.98, 0);
+    torso.scale.set(0.25, 0.37, 0.16);
+
+    // Neck
+    mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.13, 16),
+        skin, group, 0, 1.36, 0);
+
+    // Head
+    const head = new THREE.Group();
+    head.position.set(0, 1.55, 0);
+    group.add(head);
+
+    const face = sphere(1, skin, head, 0, 0, 0);
+    face.scale.set(0.145, 0.19, 0.135);
+
+    const hairShape = sphere(1, hair, head, 0, 0.09, -0.025);
+    hairShape.scale.set(0.15, 0.12, 0.135);
+
+    // Eyes and nose
+    const eyeMaterial = material(0x252525);
+
+    for (const x of [-0.045, 0.045]) {
+        sphere(0.012, eyeMaterial, head, x, 0.015, 0.127);
+    }
+
+    sphere(0.025, skin, head, 0, -0.018, 0.13);
+
+    heads.push(head);
+
+    // Arms resting toward table
+    for (const side of [-1, 1]) {
+
+        const shoulder = [side * 0.24, 1.20, 0];
+        const elbow = [side * 0.29, 0.96, 0.27];
+        const hand = [side * 0.18, 1.09, 0.65];
+
+        limb(group, shoulder, elbow, 0.075, suit);
+        limb(group, elbow, hand, 0.06, suit);
+
+        const handMesh = sphere(
+            0.07, skin, group, ...hand
+        );
+
+        handMesh.scale.set(0.8, 0.5, 1.2);
+    }
+
+    // Document in front of participant
+    box(0.30, 0.008, 0.23, material(0xd1cbbb),
+        group, 0, 1.052, 0.85);
+});
+
+// ─────────────────────────────
+// CINEMATIC CAMERA
+// ─────────────────────────────
+
+const title = document.getElementById('title');
+const debate = document.getElementById('debate');
+
+let started = performance.now();
+
+function replay() {
+    started = performance.now();
+    title.style.opacity = '1';
+    debate.style.opacity = '0';
+}
+
+document.getElementById('replay')
+    .addEventListener('click', replay);
+
+const reducedMotion = matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
+function animate(now) {
+
+    requestAnimationFrame(animate);
+
+    const elapsed = (now - started) / 1000;
+
+    if (elapsed > 2) {
+        title.style.opacity = '0';
+    }
+
+    const duration = reducedMotion ? 0.1 : 14;
+    const progress = Math.max(0, Math.min(
+        (elapsed - 2) / duration, 1
+    ));
+
+    const eased = progress * progress * (3 - 2 * progress);
+
+    const angle = 0.4 + eased * Math.PI * 2;
+    const radius = 6.7 - eased * 0.8;
+
+    camera.position.set(
+        Math.sin(angle) * radius,
+        3.8 - eased * 0.6,
+        Math.cos(angle) * radius
+    );
+
+    camera.lookAt(0, 0.85, 0);
+
+    heads.forEach((head, i) => {
+        head.rotation.y = reducedMotion ? 0 :
+            Math.sin(now * 0.0007 + i * 1.4) * 0.09;
+        head.rotation.x = reducedMotion ? 0 :
+            Math.sin(now * 0.0005 + i) * 0.035;
+    });
+
+    if (elapsed > duration + 2.5) {
+        debate.style.opacity = '1';
+    }
+
+    renderer.render(scene, camera);
+}
+
+requestAnimationFrame(animate);
+
+window.addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+});
+
+</script>
+</body>
+</html>

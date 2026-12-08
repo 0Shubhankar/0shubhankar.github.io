@@ -1,3 +1,4 @@
+import {applyChanges} from './revisions.mjs';
 import {buildContext, validateReply} from './context.mjs';
 
 // MODEL_CATALOGUE_V1: source of truth is the pinned WebLLM registry.
@@ -49,39 +50,59 @@ async function getDossier(){
     if(!r.ok) throw new Error('Scenario dossier could not be loaded.');
     dossier=await r.json(); return dossier;
 }
-async function load(modelId, progress){
+function abortable(promise,signal){
+ if(!signal)return promise;
+ return new Promise((resolve,reject)=>{
+  const aborted=()=>{cleanup();reject(new DOMException('Live request cancelled','AbortError'));};
+  const cleanup=()=>signal.removeEventListener('abort',aborted);
+  signal.addEventListener('abort',aborted,{once:true});
+  Promise.resolve(promise).then(v=>{cleanup();resolve(v);},err=>{cleanup();reject(err);});
+  if(signal.aborted)aborted();
+ });
+}
+function checkSignal(signal){if(signal?.aborted)throw new DOMException('Live request cancelled','AbortError');}
+async function load(modelId, progress, signal){
+    checkSignal(signal);
     if(!navigator.gpu) throw new Error('WebGPU unavailable; use a compatible Chrome browser.');
-    await loadModelCatalogue();
+    await abortable(loadModelCatalogue(),signal);checkSignal(signal);
     const selected=models.find(m=>m.id===modelId);
     if(!selected) throw new Error('Unknown text model.');
     if(engine && loaded===modelId) return engine;
-    const adapter=await navigator.gpu.requestAdapter();
+    const adapter=await abortable(navigator.gpu.requestAdapter(),signal);checkSignal(signal);
     if(!adapter) throw new Error('No usable WebGPU adapter.');
     const missing=selected.features.filter(f=>!adapter.features.has(f));
     if(missing.length) throw new Error('This model requires unsupported GPU features: '+missing.join(', ')+'. Choose another model variant.');
     if(selected.buffer && adapter.limits.maxStorageBufferBindingSize < selected.buffer) throw new Error('This model requires a larger GPU storage buffer. Choose a smaller model.');
-    dispose(); progress('Connecting to WebLLM…');
+    dispose(); progress('Preparing discussion…');
     try {
-        const lib=await getLibrary();
+        const lib=await abortable(getLibrary(),signal);checkSignal(signal);
         if(!lib.prebuiltAppConfig.model_list.some(m=>m.model_id===modelId)) throw new Error('Model not available in this release.');
         worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});
         let timer;
         try {
-            engine=await Promise.race([
+            const initialized=await abortable(Promise.race([
                 lib.CreateWebWorkerMLCEngine(worker,modelId,{initProgressCallback:r=>{
-                    progress('Preparing model '+(Number.isFinite(r.progress)?Math.round(r.progress*100)+'% ':'')+(r.text||''));
+                    progress('Preparing discussion'+(Number.isFinite(r.progress)?' · '+Math.round(Math.max(0,Math.min(1,r.progress))*100)+'%':'')+'…');
                 }}),
                 new Promise((_,reject)=>worker.addEventListener('error',()=>reject(new Error('WebLLM worker could not start.')),{once:true})),
                 new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Model initialization timed out.')),600000);})
-            ]);
+            ]),signal);
+            checkSignal(signal);engine=initialized;
         } finally {clearTimeout(timer);}
         loaded=modelId; return engine;
-    } catch(e){dispose();throw e;}
+    } catch(e){if(!signal?.aborted)dispose();throw e;}
 }
-export async function liveReply({agentId,question,history,modelId,onProgress}){
-    const scenario=await getDossier();
+export async function liveReply(options){
+ const {signal}=options;checkSignal(signal);
+ const cancel=()=>dispose();signal?.addEventListener('abort',cancel,{once:true});
+ try{return await generateReply(options);}
+ finally{signal?.removeEventListener('abort',cancel);}
+}
+async function generateReply({scenarioOverride,scenarioChanges=[],agentId,question,history,modelId,onProgress,signal}){
+    const base=scenarioOverride || await abortable(getDossier(),signal);checkSignal(signal);
+    const scenario=applyChanges(base,scenarioChanges);
     const context=buildContext(scenario,agentId,history,question);
-    const model=await load(modelId,onProgress);
+    const model=await load(modelId,t=>{if(!signal?.aborted)onProgress(t);},signal);checkSignal(signal);
     onProgress(scenario.institutions[agentId].name+' is considering your question…');
     // SINGLE_SPEAKER_V1 — retry invalid generations once; never present a fabricated fallback.
     for(let attempt=0;attempt<2;attempt++){
@@ -89,16 +110,16 @@ export async function liveReply({agentId,question,history,modelId,onProgress}){
         const messages=context.messages.map(m=>({...m}));
         if(attempt) messages[0].content+='\nSTRICT: output only one first-person sentence. No role labels, no player text, no other speaker.';
         try {
-            result=await Promise.race([
+            result=await abortable(Promise.race([
                 model.chat.completions.create({messages,temperature:attempt?0.2:0.4,max_tokens:100}),
                 new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Generation timed out.')),120000);})
-            ]);
-        } catch(e){dispose();throw e;} finally {clearTimeout(timer);}
+            ]),signal);checkSignal(signal);
+        } catch(e){if(!signal?.aborted)dispose();throw e;} finally {clearTimeout(timer);}
         try {
-            return {text:validateReply(result.choices[0]?.message?.content,context.records,scenario.institutions[agentId].role,question),modelId};
+            return {text:validateReply(result.choices[0]?.message?.content,context.records,scenario.institutions[agentId].role,question,scenario.institutions.map(a=>a.role)),modelId};
         } catch(e){
             if(attempt) throw e;
-            onProgress('The first reply did not meet dialogue requirements. Retrying once…');
+            onProgress('Considering the question…');
         }
     }
 
