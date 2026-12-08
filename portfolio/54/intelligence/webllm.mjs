@@ -1,5 +1,5 @@
 import {applyChanges} from './revisions.mjs';
-import {buildContext, validateReply} from './context.mjs';
+import {buildContext, validateReply, prepareContext} from './context.mjs';
 
 // MODEL_CATALOGUE_V1: source of truth is the pinned WebLLM registry.
 const LIB_URL = 'https://esm.run/@mlc-ai/web-llm@0.2.89';
@@ -42,13 +42,20 @@ export async function loadModelCatalogue(){
     return cataloguePromise;
 }
 
+// FAST_LIVE_V1
 let engine, worker, loaded, dossier;
+let dossierPromise, pendingLoad;
+const versions=new WeakMap();
+function scenarioVersion(base,changes){
+ const key=JSON.stringify(changes);let entry=versions.get(base);
+ if(!entry||entry.key!==key){entry={key,scenario:applyChanges(base,changes)};versions.set(base,entry);}
+ prepareContext(entry.scenario);return entry.scenario;
+}
 function dispose(){ if(worker) worker.terminate(); engine=worker=loaded=null; }
 async function getDossier(){
-    if(dossier) return dossier;
-    const r=await fetch(new URL('../scenarios/green-bond/dossier.json',import.meta.url));
-    if(!r.ok) throw new Error('Scenario dossier could not be loaded.');
-    dossier=await r.json(); return dossier;
+ if(dossier)return dossier;
+ if(!dossierPromise)dossierPromise=(async()=>{const r=await fetch(new URL('../scenarios/green-bond/dossier.json',import.meta.url));if(!r.ok)throw new Error('Scenario dossier could not be loaded.');dossier=await r.json();return dossier;})().catch(e=>{dossierPromise=null;throw e;});
+ return dossierPromise;
 }
 function abortable(promise,signal){
  if(!signal)return promise;
@@ -92,35 +99,44 @@ async function load(modelId, progress, signal){
         loaded=modelId; return engine;
     } catch(e){if(!signal?.aborted)dispose();throw e;}
 }
-export async function liveReply(options){
- const {signal}=options;checkSignal(signal);
- const cancel=()=>dispose();signal?.addEventListener('abort',cancel,{once:true});
- try{return await generateReply(options);}
- finally{signal?.removeEventListener('abort',cancel);}
+// One in-flight initialization shared by warm-up and question submission.
+function ensureModel(modelId,onProgress=()=>{}){
+ if(engine&&loaded===modelId&&!pendingLoad)return Promise.resolve(engine);
+ if(pendingLoad?.id===modelId){pendingLoad.listeners.add(onProgress);onProgress(pendingLoad.status);return pendingLoad.promise;}
+ if(pendingLoad){pendingLoad.controller.abort();dispose();}
+ const job={id:modelId,controller:new AbortController(),listeners:new Set([onProgress]),status:'Preparing AI…'};
+ pendingLoad=job;
+ const progress=t=>{if(job.controller.signal.aborted)return;job.status=t;for(const fn of job.listeners){try{fn(t);}catch{}}};
+ job.promise=load(modelId,progress,job.controller.signal).finally(()=>{if(pendingLoad===job)pendingLoad=null;});
+ return job.promise;
 }
-async function generateReply({scenarioOverride,scenarioChanges=[],agentId,question,history,modelId,onProgress,signal}){
-    const base=scenarioOverride || await abortable(getDossier(),signal);checkSignal(signal);
-    const scenario=applyChanges(base,scenarioChanges);
-    const context=buildContext(scenario,agentId,history,question);
-    const model=await load(modelId,t=>{if(!signal?.aborted)onProgress(t);},signal);checkSignal(signal);
-    onProgress(scenario.institutions[agentId].name+' is considering your question…');
-    // SINGLE_SPEAKER_V1 — retry invalid generations once; never present a fabricated fallback.
-    for(let attempt=0;attempt<2;attempt++){
-        let result,timer;
-        const messages=context.messages.map(m=>({...m}));
-        if(attempt) messages[0].content+='\nSTRICT: output only one first-person sentence. No role labels, no player text, no other speaker.';
-        try {
-            result=await abortable(Promise.race([
-                model.chat.completions.create({messages,temperature:attempt?0.2:0.4,max_tokens:100}),
-                new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Generation timed out.')),120000);})
-            ]),signal);checkSignal(signal);
-        } catch(e){if(!signal?.aborted)dispose();throw e;} finally {clearTimeout(timer);}
-        try {
-            return {text:validateReply(result.choices[0]?.message?.content,context.records,scenario.institutions[agentId].role,question,scenario.institutions.map(a=>a.role)),modelId};
-        } catch(e){
-            if(attempt) throw e;
-            onProgress('Considering the question…');
-        }
-    }
-
+export async function prepareLive({scenarioOverride,scenarioChanges=[],modelId,onProgress=()=>{}}){
+ const base=scenarioOverride||await getDossier();scenarioVersion(base,scenarioChanges);
+ await ensureModel(modelId,onProgress);onProgress('AI ready.');
+}
+export async function liveReply({scenarioOverride,scenarioChanges=[],agentId,question,history,modelId,onProgress=()=>{},signal}){
+ checkSignal(signal);
+ const base=scenarioOverride||await abortable(getDossier(),signal);checkSignal(signal);
+ const scenario=scenarioVersion(base,scenarioChanges);
+ const context=buildContext(scenario,agentId,history,question);
+ const start=performance.now();
+ let model;
+ try{model=await abortable(ensureModel(modelId,t=>{if(!signal?.aborted)onProgress(t);}),signal);checkSignal(signal);}
+ catch(e){console.warn('[Policy War Room] model preparation failed',e);throw e;}
+ const ready=performance.now();
+ onProgress('Considering your question…');
+ const cancel=()=>dispose();signal?.addEventListener('abort',cancel,{once:true});
+ let timer,result;
+ try{
+  result=await abortable(Promise.race([
+   model.chat.completions.create({messages:context.messages,temperature:0.3,max_tokens:48}),
+   new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('The response could not be completed in time.')),75000);})
+  ]),signal);checkSignal(signal);
+ }catch(e){if(!signal?.aborted)dispose();console.warn('[Policy War Room] generation failed',e);throw e;}
+ finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
+ console.info('[Policy War Room] live timing',{modelId,preparationMs:Math.round(ready-start),generationMs:Math.round(performance.now()-ready),promptCharacters:context.messages.reduce((n,m)=>n+m.content.length,0),usage:result.usage});
+ // No automatic second generation; report invalid replies instead of silently waiting again.
+ const raw=result.choices[0]?.message?.content;
+ try{return {text:validateReply(raw,context.records,scenario.institutions.find(a=>a.id===agentId).role,question,scenario.institutions.map(a=>a.role)),modelId};}
+ catch(e){console.warn('[Policy War Room] reply validation failed',e.message);throw e;}
 }

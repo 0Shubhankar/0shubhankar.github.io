@@ -1358,7 +1358,7 @@ canvas { display: block; }
 
 import * as THREE from './vendor/three.module.js';
 import {createAgentMemory} from './agents.mjs';
-import {models, liveReply, loadModelCatalogue} from './intelligence/webllm.mjs';
+import {models, liveReply, prepareLive, loadModelCatalogue} from './intelligence/webllm.mjs';
 import {presets, customDefaults, makeScenario, scenarioContent} from './intelligence/scenarios.mjs';
 import {stanceLabels, classifyStance, collectiveQuestion, groupPositions} from './intelligence/collective.mjs';
 import {instantReply} from './intelligence/instant.mjs';
@@ -2786,8 +2786,8 @@ liveForm.addEventListener('submit',async event=>{
     const question=liveQuestion.value.trim();
     if(!question) return;
     const modelQuestion = questionWithReference(question);
-    if(modelQuestion.length > 500){
-        liveStatus.textContent='Please shorten your question so the exact statement and question fit in the model context.';
+    if(question.length > 500){
+        liveStatus.textContent='Please keep your question within 500 characters.';
         return;
     }
     const person=introductions[id];
@@ -2803,7 +2803,7 @@ liveForm.addEventListener('submit',async event=>{
         consultSpeakUntil=performance.now()+5000;
         showConsultCard('LIVE AI',person.name,person.role,response.text);
         renderConsultation();
-    } catch(e){liveStatus.textContent='Live question not completed. Try again or use the prepared questions.';}
+    } catch(e){liveStatus.textContent=(e.message||'Live question not completed.')+' Try again or use the prepared questions.';}
     finally {abortButton.hidden=true;setLiveBusy(false);}
 });
 
@@ -2934,6 +2934,7 @@ function speakerShot(index) {
     }
 }
 
+let lastGPURender = -Infinity;
 function animate(now) {
     requestAnimationFrame(animate);
 
@@ -3162,7 +3163,10 @@ function animate(now) {
 
     updateSpeechBubble(activeSpeaker, phase);
     updateReaction(phase);
-    renderer.render(scene, camera);
+    if (!requestController || now - lastGPURender >= 250) {
+        renderer.render(scene, camera);
+        lastGPURender = now;
+    }
 }
 
 // Collective debate state is session-local and reset with a new policy.
@@ -3542,6 +3546,22 @@ window.addEventListener('resize', () => {
     renderer.setSize(innerWidth, innerHeight);
 });
 
+
+// FAST_LIVE_V1: warm the chosen model while the visitor prepares a question.
+let warmTicket=0;
+function warmSelected(select,status,visible){
+ if(liveBusy||!select.value||!visible())return;
+ const ticket=++warmTicket;const id=select.value;
+ const show=t=>{if(ticket===warmTicket&&!liveBusy&&select.value===id&&visible())status.textContent=t;};
+ show('Preparing AI…');
+ void prepareLive({scenarioOverride:activeScenario?.dossier,scenarioChanges:policyChanges.slice(),modelId:id,onProgress:show}).catch(e=>show(e.message||'AI preparation failed.'));
+}
+const warmConsult=()=>warmSelected(liveModel,liveStatus,()=>!liveForm.hidden);
+const warmCollective=()=>warmSelected(collectiveModel,document.getElementById('collective-model-note'),()=>collectiveSetup.open);
+document.getElementById('live-open').addEventListener('click',warmConsult);
+liveModel.addEventListener('change',warmConsult);
+collectiveStart.addEventListener('click',warmCollective);
+collectiveModel.addEventListener('change',warmCollective);
 </script>
 
 <style>
