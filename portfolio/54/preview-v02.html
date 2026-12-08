@@ -935,6 +935,45 @@ canvas { display: block; }
 #scenario-form .institution-behaviour summary {font:12px/1.5 Arial,sans-serif;color:#bca477;cursor:pointer;}
 #scenario-form .institution-behaviour label {font-size:12px;margin-top:12px;}
 #scenario-form .institution-behaviour small {display:block;color:#a99e89;font:11px/1.5 Arial,sans-serif;margin:8px 0;}
+
+/* POLICY_SELECTION_TWO_V1 */
+
+#scenario-form .policy-card-grid {
+    max-width: 850px;
+    margin: 0 auto;
+    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#scenario-form .policy-choice-card,
+#scenario-form .policy-custom-card {
+    grid-column: auto;
+    min-height: 210px;
+    padding: 30px;
+    gap: 16px;
+    background: linear-gradient(120deg,#191b1e,#111316);
+    border: 1px solid #655943;
+    border-top: 1px solid #9b8661;
+}
+
+#scenario-form .policy-choice-card:hover {
+    background: #28241c;
+    border-color: #c4aa76;
+}
+
+@media(max-width: 650px) {
+    #scenario-form .policy-card-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #scenario-form .policy-choice-card,
+    #scenario-form .policy-custom-card {
+        min-height: 140px;
+        padding: 20px;
+        gap: 10px;
+    }
+}
 </style>
 </head>
 
@@ -1127,9 +1166,9 @@ canvas { display: block; }
   <header class="policy-scene-header"><p class="policy-eyebrow">THE DELIBERATION</p><h2 id="policy-scene-heading" tabindex="-1">What should we deliberate today?</h2><p>Choose an issue to bring before the institutions.</p></header>
   <div class="policy-card-grid">
    <button type="button" class="policy-choice-card" data-policy="green"><span class="policy-category">PUBLIC FINANCE</span><strong>Green Bond Financing</strong><span class="policy-question">Should the city borrow to improve neighbourhood parks?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
-   <button type="button" class="policy-choice-card" data-policy="housing"><span class="policy-category">HOUSING &amp; EQUITY</span><strong>Affordable Housing</strong><span class="policy-question">Should the city require affordable homes in new private developments?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
-   <button type="button" class="policy-choice-card" data-policy="transport"><span class="policy-category">URBAN MOBILITY</span><strong>Congestion Pricing</strong><span class="policy-question">Should the city charge vehicles to enter its central business district?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
-   <button type="button" class="policy-choice-card" data-policy="water"><span class="policy-category">INFRASTRUCTURE</span><strong>Water Security</strong><span class="policy-question">Should the city increase water tariffs to fund infrastructure improvements?</span><span class="policy-enter-mark" aria-hidden="true">↗</span></button>
+   
+   
+   
    <button type="button" class="policy-choice-card policy-custom-card" data-policy="custom"><span class="policy-category">OPEN DELIBERATION</span><strong>Introduce your own policy</strong><span class="policy-question">Set the question. Bring your own evidence and institutional perspectives.</span><span class="policy-enter-mark" aria-hidden="true">+</span></button>
   </div>
   <p class="policy-footnote">Hypothetical scenarios for exploring institutional perspectives.</p>
