@@ -1,6 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
     const portfolioFeed = document.getElementById('portfolio-grid');
 const portfolioItems = [
+    
+    {
+        projectType: "Interactive Policy Simulation",
+        smallTitle: "Policy War Room",
+        title: "Policy War Room: Collective Deliberation with AI Agents",
+        titleLink: "54/preview-v02.html",
+        tags: ["Urban Governance", "Municipal Finance", "Public Policy Simulation", "Green Bonds", "Multi-Agent Systems", "WebLLM", "Institutional Decision-Making"],
+        image: "images/previews/54.jpg",
+    },
     {
         projectType: "Geospatial Analysis", //  
         smallTitle: "Comparative Crime Mapping", //  

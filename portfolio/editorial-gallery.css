@@ -269,3 +269,51 @@
     }
 }
 
+
+/* POLICY_GALLERY_SCROLL_V1 — this chapter only */
+#portfolio-grid .policy-gallery-scroll {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(100%, var(--policy-card-width, 300px));
+  grid-template-rows: auto;
+  align-items: start;
+  gap: var(--policy-gap, 12px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0 12px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #8a7762 transparent;
+}
+#portfolio-grid .policy-gallery-scroll[hidden],
+#portfolio-grid .policy-scroll-controls[hidden] { display: none !important; }
+#portfolio-grid .policy-gallery-scroll > .grid--cell { min-width: 0; scroll-snap-align: start; }
+/* The original hover lift would otherwise be clipped by the scroll region. */
+#portfolio-grid .policy-gallery-scroll .grid--item:hover,
+#portfolio-grid .policy-gallery-scroll .grid--item:focus {
+  position: relative;
+  transform: none;
+}
+#portfolio-grid .policy-scroll-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  font: 12px/1.2 system-ui, sans-serif;
+  color: #b6a48e;
+}
+#portfolio-grid .policy-scroll-controls button {
+  border: 1px solid #776c5e;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 3px 12px;
+}
+#portfolio-grid .policy-scroll-controls button:disabled { opacity: .3; cursor: default; }
+
+ 
