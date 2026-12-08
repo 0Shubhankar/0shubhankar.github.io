@@ -1,0 +1,144 @@
+{
+  "fictional": true,
+  "title": "Neighbourhood Park Improvement",
+  "public": [
+    {
+      "id": "S-01",
+      "text": "Fictional proposal: $15 million of park improvements in a historically underserved neighbourhood, initially financed by a green bond."
+    },
+    {
+      "id": "S-02",
+      "text": "Potential state grant of $5 million; neither eligibility nor award is confirmed."
+    },
+    {
+      "id": "S-03",
+      "text": "The city approved $30 million for waterfront improvements last year; its financing structure and comparability are unverified."
+    },
+    {
+      "id": "S-04",
+      "text": "No financing or final park design has been authorized."
+    }
+  ],
+  "institutions": [
+    {
+      "id": 0,
+      "name": "Municipal Finance Officer",
+      "role": "Municipal Finance Officer",
+      "mandate": "Assess affordability and financing alternatives; recognize equitable investment needs.",
+      "records": [
+        {
+          "id": "F-01",
+          "text": "Annual municipal revenue is $85 million; outstanding debt is $40 million."
+        },
+        {
+          "id": "F-02",
+          "text": "Debt service, interest rates, maturity, unrestricted reserves and borrowing limits are unknown."
+        },
+        {
+          "id": "F-03",
+          "text": "Unconfirmed grants cannot be budgeted as secured funds; capital and recurring costs must be assessed separately."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Environmental Planner",
+      "role": "Environmental Planner",
+      "mandate": "Reduce heat and improve environmental resilience using feasible park designs.",
+      "records": [
+        {
+          "id": "E-01",
+          "text": "The neighbourhood has insufficient shade; exact canopy and heat measurements are unavailable."
+        },
+        {
+          "id": "E-02",
+          "text": "Native planting, shade trees, permeable surfaces and rain gardens are potential alternatives."
+        },
+        {
+          "id": "E-03",
+          "text": "Green financing eligibility and measured environmental benefits are unverified."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Public Health Officer",
+      "role": "Public Health Officer",
+      "mandate": "Consider health inequalities, vulnerable residents and the consequences of delayed investment.",
+      "records": [
+        {
+          "id": "H-01",
+          "text": "Heat exposure and limited recreation access are concerns."
+        },
+        {
+          "id": "H-02",
+          "text": "Older residents, children and people with limited mobility may have different access needs."
+        },
+        {
+          "id": "H-03",
+          "text": "Local disease rates and quantified or monetized health benefits are unknown."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Water Utility Representative",
+      "role": "Water Utility Representative",
+      "mandate": "Protect water reliability and ensure sustainable operating and maintenance arrangements.",
+      "records": [
+        {
+          "id": "W-01",
+          "text": "Additional irrigation could increase water demand."
+        },
+        {
+          "id": "W-02",
+          "text": "Native vegetation, efficient irrigation and rainwater capture are potential alternatives."
+        },
+        {
+          "id": "W-03",
+          "text": "Available water capacity, irrigation demand and maintenance costs are unquantified."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Community Representative",
+      "role": "Community Representative",
+      "mandate": "Protect equitable investment, resident participation and accessibility; challenge disproportionate burdens.",
+      "records": [
+        {
+          "id": "C-01",
+          "text": "The neighbourhood has historically received insufficient public-space investment."
+        },
+        {
+          "id": "C-02",
+          "text": "Resident priorities include safe paths, shade, accessible recreation and reliable maintenance."
+        },
+        {
+          "id": "C-03",
+          "text": "Displacement and housing-cost increases are potential concerns; there is no measured forecast or formal community consensus."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Elected Council Member",
+      "role": "Elected Council Member",
+      "mandate": "Reconcile legitimate institutional concerns; identify unresolved questions and protect accountability.",
+      "records": [
+        {
+          "id": "G-01",
+          "text": "The council authorizes final policy subject to the fictional municipality’s financial and institutional requirements."
+        },
+        {
+          "id": "G-02",
+          "text": "Unanimity is not required; unresolved objections should remain on record."
+        },
+        {
+          "id": "G-03",
+          "text": "Grant conditions, grant deadlines and final council authorization are unverified."
+        }
+      ]
+    }
+  ]
+}

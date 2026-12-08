@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy War Room</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #090b0e;
+    color: #eee8d9;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+canvas { display: block; }
+
+#title {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #090b0e;
+    transition: opacity 1.5s;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#title h1 {
+    font-size: clamp(28px, 5vw, 76px);
+    letter-spacing: 0.22em;
+    font-weight: normal;
+    text-align: center;
+}
+
+#title p {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 0.35em;
+    color: #a89a7b;
+}
+
+#debate {
+    position: fixed;
+    bottom: 8%;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1.5s;
+    pointer-events: none;
+}
+
+#debate h2 {
+    font-weight: normal;
+    font-size: 28px;
+    letter-spacing: 0.2em;
+}
+
+#debate p {
+    color: #c1b59c;
+    font-size: 15px;
+}
+
+#replay {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #15171c;
+    color: #c7bda6;
+    border: 1px solid #454139;
+    padding: 10px 18px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    z-index: 20;
+}
+
+#version {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 0.15em;
+    color: #8d897e;
+}
+
+#intro-card {
+    position: fixed;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(760px, 90%);
+    padding: 26px 32px;
+    background: rgba(9, 11, 14, 0.92);
+    border-top: 1px solid #a89a7b;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.6s;
+    pointer-events: none;
+}
+
+#intro-counter {
+    font: 10px Arial, sans-serif;
+    letter-spacing: 0.25em;
+    color: #a89a7b;
+}
+
+#intro-name {
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: normal;
+    margin: 12px 0 5px;
+}
+
+#intro-role {
+    color: #b5a17a;
+    font: 12px Arial, sans-serif;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+#intro-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.6;
+    color: #eee8d9;
+    margin-bottom: 0;
+}
+
+#next {
+    position: fixed;
+    top: 75px;
+    right: 25px;
+    padding: 10px 18px;
+    background: #15171c;
+    color: #c7bda6;
+    border: 1px solid #454139;
+    cursor: pointer;
+    z-index: 20;
+    letter-spacing: 0.1em;
+}
+
+#next:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #title, #debate, #intro-card {
+        transition: none;
+    }
+}
+
+
+/* CINEMATIC DEBATE ANNOUNCEMENT */
+
+#round-start {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(30, 24, 15, 0.75),
+        rgba(5, 6, 8, 0.94)
+    );
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#round-start.active {
+    visibility: visible;
+    animation: roundAtmosphere 3.6s ease both;
+}
+
+.round-content {
+    width: min(900px, 90vw);
+    text-align: center;
+}
+
+.round-eyebrow {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 0.5em;
+    color: #bca77c;
+    margin-bottom: 24px;
+}
+
+.round-title {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 9vw, 130px);
+    font-weight: bold;
+    letter-spacing: 0.09em;
+    color: #f4e9d0;
+    margin: 15px 0;
+    text-shadow: 0 0 40px rgba(207, 173, 105, 0.25);
+}
+
+.round-line {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d6b77a,
+        transparent
+    );
+}
+
+.round-stage {
+    margin-top: 24px;
+    font: 13px Arial, sans-serif;
+    letter-spacing: 0.4em;
+    color: #d6b77a;
+}
+
+.round-topic {
+    margin-top: 16px;
+    font-size: 17px;
+    color: #bdb4a2;
+}
+
+.active .round-title {
+    animation: roundImpact 0.65s
+        cubic-bezier(0.15, 0.85, 0.25, 1) both;
+}
+
+.active .round-line.top {
+    animation: sweepRight 0.8s ease both;
+}
+
+.active .round-line.bottom {
+    animation: sweepLeft 0.8s ease both;
+}
+
+.active .round-eyebrow,
+.active .round-stage,
+.active .round-topic {
+    animation: roundReveal 0.7s 0.35s ease both;
+}
+
+@keyframes roundAtmosphere {
+    0%   { opacity: 0; }
+    12%  { opacity: 1; }
+    78%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes roundImpact {
+    0% {
+        opacity: 0;
+        transform: scale(1.35);
+        filter: blur(10px);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(0.98);
+        filter: blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes sweepRight {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes sweepLeft {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes roundReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #round-start.active {
+        animation: none;
+        opacity: 1;
+    }
+
+    #round-start.active * {
+        animation: none;
+    }
+}
+
+
+#consult-panel {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: min(420px, calc(100vw - 48px));
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: 22px;
+    background: rgba(12, 15, 18, 0.96);
+    border: 1px solid #655943;
+    border-top: 2px solid #bca477;
+    z-index: 12;
+}
+
+#consult-panel [hidden],
+#consult-panel[hidden] {
+    display: none !important;
+}
+
+.consult-label {
+    font: 10px Arial, sans-serif;
+    letter-spacing: 0.2em;
+    color: #bca477;
+}
+
+#consult-panel h2 {
+    font-size: 26px;
+    font-weight: normal;
+    margin: 12px 0 6px;
+}
+
+#consult-panel p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+#consult-panel button {
+    background: #191d21;
+    border: 1px solid #45474a;
+    color: #e4dbc8;
+    padding: 11px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#consult-panel button:hover,
+#consult-panel button:focus-visible {
+    border-color: #c4a875;
+    background: #302b23;
+}
+
+#consult-panel button[aria-pressed="true"] {
+    border-color: #c4a875;
+    background: #302b23;
+}
+
+#seat-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 14px 0;
+}
+
+#seat-buttons button {
+    font-size: 12px;
+}
+
+#question-buttons {
+    display: grid;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+#question-buttons button {
+    text-align: left;
+    font-size: 14px;
+}
+
+#consult-answer {
+    border-left: 2px solid #bca477;
+    background: #20241f;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+#consult-role {
+    color: #bca477;
+    font: 11px Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+#consult-progress {
+    margin-top: 16px;
+    color: #bca477;
+    font: 11px Arial, sans-serif;
+}
+
+#progress-track {
+    height: 3px;
+    background: #333;
+    margin: 10px 0 15px;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0;
+    background: #bca477;
+    transition: width 0.3s;
+}
+
+#notebook {
+    border-top: 1px solid #454139;
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+#notebook summary {
+    cursor: pointer;
+    font-size: 14px;
+    color: #cbb78e;
+}
+
+#notebook-list {
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#notebook-list li {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 650px) {
+    #consult-panel {
+        left: 10px;
+        bottom: 10px;
+        width: calc(100vw - 20px);
+        max-height: 43vh;
+        padding: 15px;
+    }
+}
+
+
+#drama-panel {
+    position: fixed;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(680px, 92vw);
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: 24px;
+    background: rgba(10, 12, 15, 0.97);
+    border-top: 2px solid #c4aa76;
+    box-shadow: 0 10px 60px #0008;
+    z-index: 14;
+    animation: dramaReveal 0.5s ease both;
+}
+
+#drama-panel[hidden] {
+    display: none !important;
+}
+
+#drama-label {
+    color: #c4aa76;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 0.25em;
+}
+
+#drama-heading {
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: normal;
+    margin: 12px 0;
+}
+
+#drama-description {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #c8c1b3;
+}
+
+#drama-choices {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+#drama-choices button {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+    padding: 13px 17px;
+    background: #1a1d22;
+    color: #e7dcc6;
+    border: 1px solid #41434a;
+    font: 17px Georgia, serif;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#drama-choices button span {
+    font: 12px Arial, sans-serif;
+    color: #aaa69c;
+    line-height: 1.5;
+}
+
+#drama-choices button:hover,
+#drama-choices button:focus-visible {
+    background: #30291e;
+    border-color: #c4aa76;
+}
+
+@keyframes dramaReveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #drama-panel {
+        animation: none;
+    }
+}
+
+
+#intro-card.speech-bubble {
+    position: fixed;
+    bottom: auto;
+    transform: none;
+    width: min(340px, 43vw);
+    padding: 17px 20px;
+    background: #f0eadc;
+    color: #26231e;
+    border: 1px solid #b7a37f;
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 8px 30px #0005;
+    z-index: 13;
+    transition: opacity 0.2s ease;
+}
+
+#intro-card.speech-bubble #intro-counter {
+    display: none;
+}
+
+#intro-card.speech-bubble #intro-name {
+    font: bold 14px Arial, sans-serif;
+    color: #473c2c;
+    margin: 0 0 5px;
+}
+
+#intro-card.speech-bubble #intro-role {
+    font: 9px Arial, sans-serif;
+    letter-spacing: 0.08em;
+    color: #8a7655;
+}
+
+#intro-card.speech-bubble #intro-subtitle {
+    color: #26231e;
+    font-size: clamp(15px, 1.6vw, 19px);
+    line-height: 1.45;
+    margin: 12px 0 0;
+}
+
+#speech-tail {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 12;
+    pointer-events: none;
+    display: none;
+}
+
+@media (max-width: 650px) {
+    #intro-card.speech-bubble {
+        width: min(290px, 76vw);
+        padding: 13px 16px;
+    }
+}
+
+
+/* COMIC_REFINEMENT_V1 */
+
+#intro-card.speech-bubble {
+    width: min(280px, 34vw);
+    padding: 13px 16px;
+    border: 1.5px solid #aa9876;
+    border-radius: 19px;
+    background: #f5f0e4;
+    box-shadow: 3px 5px 0 #0003;
+    transition: none;
+}
+
+#intro-card.speech-bubble #intro-name {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+#intro-card.speech-bubble #intro-role {
+    font-size: 9px;
+}
+
+#intro-card.speech-bubble #intro-subtitle {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-top: 9px;
+    min-height: 0;
+}
+
+#intro-card.speech-bubble.comic-pop {
+    animation: comicPop 0.24s ease-out both;
+}
+
+@keyframes comicPop {
+    from {
+        scale: 0.94;
+    }
+    to {
+        scale: 1;
+    }
+}
+
+#reaction-bubble {
+    position: fixed;
+    z-index: 11;
+    padding: 5px 13px;
+    color: #403a30;
+    background: #f5f0e4;
+    border: 1px solid #aa9876;
+    border-radius: 18px;
+    font: bold 18px Georgia, serif;
+    pointer-events: none;
+    box-shadow: 2px 3px 0 #0003;
+}
+
+#reaction-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 18px;
+    width: 9px;
+    height: 9px;
+    background: #f5f0e4;
+    border-right: 1px solid #aa9876;
+    border-bottom: 1px solid #aa9876;
+    transform: rotate(45deg);
+}
+
+#reaction-bubble[hidden] {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    #intro-card.speech-bubble {
+        width: min(270px, 76vw);
+        padding: 11px 14px;
+    }
+
+    #intro-card.speech-bubble #intro-subtitle {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #intro-card.speech-bubble.comic-pop {
+        animation: none;
+    }
+}
+
+
+#intro-card.speech-bubble.argument-tag #intro-counter {
+    display: block;
+    font: bold 9px Arial, sans-serif;
+    letter-spacing: 0.12em;
+    color: #8a7048;
+    border-bottom: 1px solid #c8bba2;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+}
+
+.argument-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.argument-summary > div {
+    padding: 10px;
+    border-left: 2px solid #bca477;
+    background: #202328;
+}
+
+.argument-summary strong {
+    display: block;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c4aa76;
+    margin-bottom: 5px;
+}
+
+.argument-summary span {
+    display: block;
+    font: 14px Georgia, serif;
+    color: #e7dcc6;
+}
+
+@media (max-width: 500px) {
+    .argument-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+#consult-progress,
+#progress-track {
+    display: none;
+}
+
+#consult-panel.has-speaker #consult-perspective,
+#consult-panel.has-speaker #consult-answer {
+    display: none;
+}
+
+/* WEBLLM_CONSULTATION_V1 */
+#live-consult { border-top:1px solid #625641; margin-top:14px; padding-top:12px; }
+#live-consult[hidden], #live-form[hidden] { display:none !important; }
+#live-form select, #live-form textarea { display:block; width:100%; padding:9px; margin:9px 0; color:#eee4d0; background:#191d21; border:1px solid #625641; font:14px Georgia,serif; }
+#live-form textarea { min-height:64px; resize:vertical; }
+#live-status { color:#cbb78e; overflow-wrap:anywhere; font:12px/1.5 Arial,sans-serif; }
+#live-consult small { color:#b6a58a; display:block; margin:8px 0; font:11px/1.4 Arial,sans-serif; }
+#consult-panel button:disabled { opacity:.5; cursor:default; }
+#intro-card.speech-bubble.live-tag #intro-counter { display:block; color:#786345; font:bold 9px Arial,sans-serif; letter-spacing:.12em; margin-bottom:6px; }
+/* ROLE_GUIDED_LIVE_V1 */
+#intro-role:empty, #consult-role:empty { display:none !important; }
+#guided-live { margin:12px 0; padding:10px 0; border-top:1px solid #625641; border-bottom:1px solid #625641; }
+#guided-live label { display:block; color:#d7c8ac; font-size:12px; }
+#guided-questions { display:grid; gap:5px; margin-top:8px; }
+#guided-questions button { text-align:left; font-size:13px; padding:8px 10px; }
+#live-question { scroll-margin:12px; }
+/* OPEN_DELIBERATION_V1 */
+#back, #skip-debate, #debate-tools button {
+    background:#15171c; color:#c7bda6; border:1px solid #625641;
+    font:12px Arial,sans-serif; padding:10px 12px; cursor:pointer;
+}
+#back {position:fixed; top:75px; right:113px; z-index:20; letter-spacing:.1em;}
+#skip-debate, #debate-tools {position:fixed; top:122px; right:25px; z-index:20;}
+#debate-tools {display:grid; gap:7px; width:min(210px,42vw); text-align:right;}
+#debate-tools small {color:#a89a7b; font:10px/1.4 Arial,sans-serif;}
+#back[hidden], #skip-debate[hidden], #debate-tools[hidden], #bubble-actions[hidden] {display:none!important;}
+#back:disabled, #debate-tools button:disabled {opacity:.35; cursor:default;}
+#bubble-actions {display:flex; flex-wrap:wrap; gap:5px; border-top:1px solid #d1c4aa; padding-top:9px; margin-top:10px; pointer-events:auto;}
+#bubble-actions button {flex:1 1 auto; background:#e9e0cd; color:#473c2c; border:1px solid #ad9a78; padding:7px 5px; border-radius:4px; font:600 10px/1.2 Arial,sans-serif; cursor:pointer;}
+#bubble-actions button:hover, #bubble-actions button:focus-visible {background:#d9c8a7;}
+#bubble-actions button:disabled {opacity:.45; cursor:default;}
+#consult-anchor {border-left:2px solid #bca477; padding:9px 10px; margin-top:13px; background:#202328;}
+#consult-anchor strong {font:11px Arial,sans-serif; color:#cbb78e;}
+#consult-anchor p {font-size:14px; margin:6px 0;}
+#consult-anchor small {display:block; color:#b6a58a; font:11px/1.4 Arial,sans-serif; margin-bottom:7px;}
+#consult-anchor button {font-size:11px; padding:5px 8px;}
+@media(max-width:650px){
+    #back {top:65px;right:90px;} #next {top:65px;right:10px;padding:10px 12px;}
+    #replay {top:14px;right:10px;} #skip-debate,#debate-tools {top:110px;right:10px;}
+    #debate-tools {width:min(160px,44vw);} #debate-tools button {font-size:11px;padding:8px;}
+    #bubble-actions {gap:4px;padding-top:6px;margin-top:7px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="title">
+    
+    <h1>POLICY WAR ROOM</h1>
+    <p>A COLLECTIVE DELIBERATION EXPERIENCE</p>
+</div>
+
+<div id="debate">
+    <h2>DEBATE 01</h2>
+    <p>Green Bond Financing — Neighbourhood Park Improvement</p>
+</div>
+
+
+<button id="replay">REPLAY INTRO</button>
+
+
+<section id="intro-card" aria-live="polite">
+    <div id="intro-counter"></div>
+    <h2 id="intro-name"></h2>
+    <div id="intro-role"></div>
+    <p id="intro-subtitle"></p>
+    <div id="bubble-actions" hidden>
+        <button type="button" id="question-speaker">Question speaker</button>
+        <button type="button" id="cross-question">Cross-question</button>
+    </div>
+</section>
+
+<button id="next">NEXT</button>
+<button id="back" type="button" hidden>BACK</button>
+<button id="skip-debate" type="button">SKIP TO DEBATE</button>
+<nav id="debate-tools" aria-label="Debate controls" hidden>
+    <button id="talk-agents" type="button">Talk to institutional agents</button>
+    <small id="debate-position" aria-live="polite"></small>
+</nav>
+
+
+<div id="round-start" aria-hidden="true">
+    <div class="round-content">
+        <div class="round-eyebrow">POLICY WAR ROOM</div>
+        <div class="round-line top"></div>
+        <h2 class="round-title">DEBATE 01</h2>
+        <div class="round-line bottom"></div>
+        <div class="round-stage">SHOULD THE CITY BORROW?</div>
+        <div class="round-topic">Green bond financing for neighbourhood park improvements</div>
+    </div>
+</div>
+
+
+<aside id="consult-panel" hidden>
+
+    <div class="consult-label">
+        CONTINUE THE CONVERSATION
+    </div>
+
+    <h2 id="consult-name">Explore Perspectives</h2>
+    <div id="consult-role"></div>
+
+    <p id="consult-perspective"></p>
+
+    <div id="consult-anchor" hidden>
+        <strong id="anchor-role"></strong>
+        <p id="anchor-statement"></p>
+        <small>Questions refer to this exact statement.</small>
+        <button type="button" id="clear-anchor">Discuss without this reference</button>
+    </div>
+    <div id="seat-buttons"></div>
+
+    <div id="question-buttons" hidden>
+        <button id="question-one"></button>
+        <button id="question-two"></button>
+    </div>
+
+    <div id="consult-answer" hidden aria-live="polite"></div>
+<section id="live-consult" hidden>
+    <button type="button" id="live-open">Ask your own question · Live AI</button>
+    <form id="live-form" hidden>
+        <label for="live-model">Local model</label>
+        <select id="live-model" aria-describedby="model-catalogue-status model-catalogue-info"></select>
+        <small id="model-catalogue-status" role="status"></small>
+        <small id="model-catalogue-info"></small>
+        <small>First use downloads model weights. No API key. One model serves all six participants.</small>
+        <section id="guided-live">
+        <label for="guided-member">Consider another participant's argument</label>
+        <select id="guided-member"></select>
+        <div id="guided-questions"></div>
+    </section>
+    <label for="live-question">Or ask your own question</label>
+    <textarea id="live-question" maxlength="500" required aria-label="Your question" placeholder="Ask this participant anything about the scenario…"></textarea>
+        <button type="submit" id="live-send">Ask</button>
+        <button type="button" id="live-close">Back</button>
+    </form>
+    <p id="live-status" role="status"></p>
+</section>
+
+    <button id="return-table" hidden>
+        Back to debate
+    </button>
+
+    <div id="consult-progress"></div>
+
+    <div id="progress-track">
+        <div id="progress-fill"></div>
+    </div>
+
+    <details id="notebook">
+        <summary>Deliberation notebook</summary>
+        <p>Stakeholder perspectives, not verified evidence.</p>
+        <ul id="notebook-list"></ul>
+    </details>
+
+</aside>
+
+
+<section id="drama-panel" hidden aria-live="polite">
+    <div id="drama-label"></div>
+    <h2 id="drama-heading"></h2>
+    <p id="drama-description"></p>
+    <div id="drama-choices"></div>
+</section>
+
+
+<svg id="speech-tail" aria-hidden="true">
+    <path id="speech-pointer"
+        fill="#f0eadc"
+        stroke="#b7a37f"
+        stroke-width="1"/>
+</svg>
+
+
+<div id="reaction-bubble" hidden aria-hidden="true">...</div>
+
+
+
+
+<script type="module">
+
+import * as THREE from './vendor/three.module.js';
+import {createAgentMemory} from './agents.mjs';
+import {models, liveReply, loadModelCatalogue} from './intelligence/webllm.mjs';
+const agentMemory = createAgentMemory();
+
+// ─────────────────────────────
+// SCENE
+// ─────────────────────────────
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x090b0e);
+scene.fog = new THREE.Fog(0x090b0e, 8, 20);
+
+const camera = new THREE.PerspectiveCamera(
+    45, innerWidth / innerHeight, 0.1, 50
+);
+
+const renderer = new THREE.WebGLRenderer({
+    antialias: true
+});
+
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.35;
+
+document.body.appendChild(renderer.domElement);
+
+// ─────────────────────────────
+// MATERIALS AND GEOMETRY
+// ─────────────────────────────
+
+function material(color, roughness = 0.8) {
+    return new THREE.MeshStandardMaterial({
+        color, roughness
+    });
+}
+
+function mesh(geometry, mat, parent, x=0, y=0, z=0) {
+    const object = new THREE.Mesh(geometry, mat);
+    object.position.set(x, y, z);
+    object.castShadow = true;
+    object.receiveShadow = true;
+    parent.add(object);
+    return object;
+}
+
+function box(w, h, d, mat, parent, x, y, z) {
+    return mesh(
+        new THREE.BoxGeometry(w, h, d),
+        mat, parent, x, y, z
+    );
+}
+
+function sphere(r, mat, parent, x, y, z) {
+    return mesh(
+        new THREE.SphereGeometry(r, 20, 16),
+        mat, parent, x, y, z
+    );
+}
+
+function limb(parent, start, end, radius, mat) {
+    const a = new THREE.Vector3(...start);
+    const b = new THREE.Vector3(...end);
+    const direction = b.clone().sub(a);
+
+    const object = mesh(
+        new THREE.CylinderGeometry(
+            radius, radius,
+            direction.length(), 12
+        ),
+        mat, parent
+    );
+
+    object.position.copy(a.clone().add(b).multiplyScalar(0.5));
+
+    object.quaternion.setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        direction.normalize()
+    );
+
+    return object;
+}
+
+// ─────────────────────────────
+// ROOM AND LIGHTING
+// ─────────────────────────────
+
+box(30, 0.15, 30, material(0x14171a),
+    scene, 0, -0.08, 0);
+
+scene.add(new THREE.HemisphereLight(
+    0xaab5c8, 0x25201a, 1.5
+));
+
+const spotlight = new THREE.SpotLight(
+    0xffe1b3, 100, 18, Math.PI / 4, 0.65
+);
+
+spotlight.position.set(0, 6, 0);
+spotlight.castShadow = true;
+spotlight.shadow.mapSize.set(2048, 2048);
+scene.add(spotlight);
+scene.add(spotlight.target);
+
+const fill = new THREE.DirectionalLight(0x8099ba, 1.5);
+fill.position.set(4, 4, -3);
+scene.add(fill);
+
+// ─────────────────────────────
+// CENTRAL TABLE
+// ─────────────────────────────
+
+const wood = material(0x39261c);
+const felt = material(0x263f37);
+const chairMaterial = material(0x292c31);
+
+mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.14, 96),
+    wood, scene, 0, 0.95, 0);
+
+mesh(new THREE.CylinderGeometry(1.64, 1.64, 0.025, 96),
+    felt, scene, 0, 1.032, 0);
+
+mesh(new THREE.CylinderGeometry(0.25, 0.55, 0.9, 40),
+    wood, scene, 0, 0.45, 0);
+
+mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.1, 48),
+    wood, scene, 0, 0.06, 0);
+
+// ─────────────────────────────
+// SIX PARTICIPANTS
+// ─────────────────────────────
+
+const participants = [
+    { role: 'Finance Officer', skin: 0xb98261, suit: 0x303c50 },
+    { role: 'Environmental Planner', skin: 0xdfad89, suit: 0x52634e },
+    { role: 'Public Health Officer', skin: 0x80533d, suit: 0x6a5351 },
+    { role: 'Water Utility Representative', skin: 0xc48e70, suit: 0x48535b },
+    { role: 'Community Representative', skin: 0x986447, suit: 0x756448 },
+    { role: 'Council Member', skin: 0xe0b69b, suit: 0x40434d }
+];
+
+const heads = [];
+
+participants.forEach((person, i) => {
+
+    const angle = i * Math.PI * 2 / 6;
+    const radius = 2.25;
+
+    const group = new THREE.Group();
+
+    group.position.set(
+        Math.sin(angle) * radius,
+        0,
+        Math.cos(angle) * radius
+    );
+
+    group.rotation.y = angle + Math.PI;
+    scene.add(group);
+
+    const skin = material(person.skin);
+    const suit = material(person.suit);
+    const trousers = material(0x24272e);
+    const shoes = material(0x111214);
+    const hair = material(i === 5 ? 0x88817a : 0x302722);
+
+    // Chair
+    box(0.58, 0.1, 0.6, chairMaterial,
+        group, 0, 0.48, -0.08);
+
+    box(0.58, 0.68, 0.10, chairMaterial,
+        group, 0, 0.88, -0.38);
+
+    for (const x of [-0.23, 0.23]) {
+        for (const z of [-0.28, 0.15]) {
+            box(0.06, 0.45, 0.06, chairMaterial,
+                group, x, 0.225, z);
+        }
+    }
+
+    // Seated lower body
+    for (const x of [-0.13, 0.13]) {
+        limb(group, [x, 0.60, 0], [x, 0.56, 0.38],
+            0.11, trousers);
+
+        limb(group, [x, 0.56, 0.38], [x, 0.13, 0.38],
+            0.085, trousers);
+
+        box(0.17, 0.12, 0.28, shoes,
+            group, x, 0.08, 0.46);
+    }
+
+    // Torso
+    const torso = sphere(1, suit, group, 0, 0.98, 0);
+    torso.scale.set(0.25, 0.37, 0.16);
+
+    // Neck
+    mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.13, 16),
+        skin, group, 0, 1.36, 0);
+
+    // Head
+    const head = new THREE.Group();
+    head.position.set(0, 1.55, 0);
+    group.add(head);
+
+    const face = sphere(1, skin, head, 0, 0, 0);
+    face.scale.set(0.145, 0.19, 0.135);
+
+    const hairShape = sphere(1, hair, head, 0, 0.09, -0.025);
+    hairShape.scale.set(0.15, 0.12, 0.135);
+
+    // Eyes and nose
+    const eyeMaterial = material(0x252525);
+
+    for (const x of [-0.045, 0.045]) {
+        sphere(0.012, eyeMaterial, head, x, 0.015, 0.127);
+    }
+
+    sphere(0.025, skin, head, 0, -0.018, 0.13);
+
+    heads.push({ head, group, gesture: null });
+
+    // Arms resting toward table
+    for (const side of [-1, 1]) {
+
+        const shoulder = [side * 0.24, 1.20, 0];
+        const elbow = [side * 0.29, 0.96, 0.27];
+        const hand = [side * 0.18, 1.09, 0.65];
+
+        limb(group, shoulder, elbow, 0.075, suit);
+        const pivot = new THREE.Group();
+        pivot.position.fromArray(elbow);
+        group.add(pivot);
+
+        const localHand = hand.map(
+            (value, index) => value - elbow[index]
+        );
+
+        limb(pivot, [0, 0, 0], localHand, 0.06, suit);
+
+        const handMesh = sphere(
+            0.07, skin, pivot, ...localHand
+        );
+
+        if (side === 1) {
+            heads[i].gesture = pivot;
+        }
+
+        handMesh.scale.set(0.8, 0.5, 1.2);
+    }
+
+    // Document in front of participant
+    box(0.30, 0.008, 0.23, material(0xd1cbbb),
+        group, 0, 1.052, 0.85);
+});
+
+// ─────────────────────────────
+// CINEMATIC CAMERA
+// ─────────────────────────────
+
+
+const introductions = [
+    {
+        name: "Municipal Finance Officer",
+        role: "Municipal Finance Officer",
+        dialogue: "My responsibility is to ensure that the investments we make today do not compromise the city's financial capacity tomorrow."
+    },
+    {
+        name: "Environmental Planner",
+        role: "Environmental Planner",
+        dialogue: "I represent the city's environmental planning division. My focus is on creating resilient, accessible and ecologically sustainable public spaces."
+    },
+    {
+        name: "Public Health Officer",
+        role: "Public Health Officer",
+        dialogue: "I examine how our built environment affects people's health, particularly in communities that have historically received fewer public investments."
+    },
+    {
+        name: "Water Utility Representative",
+        role: "Water Utility Representative",
+        dialogue: "My responsibility is to ensure that our infrastructure can support the proposed improvements, both now and over their operational lifetime."
+    },
+    {
+        name: "Community Representative",
+        role: "Community Representative",
+        dialogue: "I represent the residents whose neighbourhood we are discussing. They should have a meaningful voice in deciding what happens here."
+    },
+    {
+        name: "Elected Council Member",
+        role: "Elected Council Member",
+        dialogue: "My responsibility is to bring these perspectives together and ensure that our eventual decision serves the public interest."
+    }
+];
+
+
+const L = (speaker, text, next) => ({
+    type: 'line', speaker, text, next
+});
+
+const C = (heading, description, choices) => ({
+    type: 'choice', heading, description, choices
+});
+
+const openingArgumentLabels = {
+    opening: "THE POLICY QUESTION",
+    finance: "FISCAL RESPONSIBILITY",
+    community: "DISTRIBUTIONAL EQUITY",
+    environment: "ENVIRONMENTAL BENEFITS",
+    health: "PUBLIC HEALTH",
+    water: "LONG-TERM MAINTENANCE",
+    councilSummary: "PUBLIC INTEREST"
+};
+
+const dramaNodes = {
+
+
+    opening: L(5,
+        "Should we borrow $15 million to improve the neighbourhood's parks?",
+        "finance"),
+
+    finance: L(0,
+        "We cannot commit to new debt without understanding our repayment capacity.",
+        "community"),
+
+    community: L(4,
+        "The waterfront received $30 million last year. Why are we different?",
+        "environment"),
+
+    environment: L(1,
+        "Better parks could reduce heat exposure and improve environmental resilience.",
+        "health"),
+
+    health: L(2,
+        "Delaying investment also has consequences for residents' health.",
+        "water"),
+
+    water: L(3,
+        "Building parks is one thing. Maintaining them is another.",
+        "councilSummary"),
+
+    councilSummary: L(5,
+        "We need a proposal that is affordable, equitable and sustainable.",
+        "intervention1"),
+
+    intervention1: C(
+        "Arguments on the table",
+        "Which argument should we examine first?",
+        [
+            [
+                "Challenge financial affordability",
+                "",
+                "challengeFinance"
+            ],
+            [
+                "Question investment equity",
+                "",
+                "challengeCommunity"
+            ],
+            [
+                "Challenge the park design",
+                "",
+                "challengeDesign"
+            ],
+            [
+                "Remain silent",
+                "",
+                "silence"
+            ]
+        ]
+    ),
+
+    challengeFinance: L(0,
+        "The waterfront had dedicated funding. We should investigate similar options here.",
+        "financeFollowup"),
+
+    financeFollowup: L(4,
+        "Then let's find dedicated funding for our neighbourhood.",
+        "council"),
+
+    challengeCommunity: L(4,
+        "Residents deserve the same investment consideration as wealthier neighbourhoods.",
+        "communityFollowup"),
+
+    communityFollowup: L(0,
+        "Agreed. But equitable investment still needs sustainable financing.",
+        "council"),
+
+    challengeDesign: L(3,
+        "We need a design that minimizes water demand and maintenance costs.",
+        "designFollowup"),
+
+    designFollowup: L(1,
+        "Native vegetation could help us achieve both objectives.",
+        "council"),
+
+    silence: L(2,
+        "We should evaluate the costs of delaying investment as well.",
+        "council"),
+
+
+    council: L(5,
+        "Could we reduce borrowing without reducing the investment?",
+        "grant"),
+
+    grant: L(0,
+        "A state infrastructure grant could cover $5 million, if we qualify.",
+        "grantReaction"),
+
+    grantReaction: L(1,
+        "We would need to demonstrate measurable environmental benefits.",
+        "grantObjection"),
+
+    grantObjection: L(4,
+        "But the funding conditions shouldn't dictate what our residents receive.",
+        "intervention2"),
+
+    intervention2: C(
+        "What matters most?",
+        "How should we investigate this opportunity?",
+        [
+            [
+                "Establish grant eligibility",
+                "",
+                "pursueGrant"
+            ],
+            [
+                "Protect municipal finances",
+                "",
+                "challengeDeadline"
+            ],
+            [
+                "Protect community priorities",
+                "",
+                "defendCommunity"
+            ]
+        ]
+    ),
+
+    pursueGrant: L(0,
+        "Let's establish eligibility before including the grant in our budget.",
+        "pursueResponse"),
+
+    pursueResponse: L(1,
+        "I'll examine the environmental requirements.",
+        "closeGrant"),
+
+    challengeDeadline: L(0,
+        "We must also test whether the proposal remains affordable without the grant.",
+        "deadlineResponse"),
+
+    deadlineResponse: L(5,
+        "Agreed. We cannot rely on funding that has not been secured.",
+        "closeDeadline"),
+
+    defendCommunity: L(4,
+        "Residents should help determine the park improvements.",
+        "communityResponse"),
+
+    communityResponse: L(1,
+        "We can explore designs that meet both community and environmental needs.",
+        "closeCommunity"),
+
+    closeGrant: L(5,
+        "Then eligibility is our first priority.",
+        "adjourn"),
+
+    closeDeadline: L(5,
+        "Then we need a credible financing alternative.",
+        "adjourn"),
+
+    closeCommunity: L(5,
+        "Then community participation must shape the proposal.",
+        "adjourn"),
+
+    adjourn: L(5,
+        "We can keep exploring the financing, design and community concerns. Nothing has been authorized.",
+        null)
+
+
+};
+
+let dramaId = 'opening';
+let debateConsulting = false;
+let consultAnchor = null;
+let consultSpeech = null;
+let openLiveOnSelection = false;
+const dramaHistory = [];
+
+
+
+const consultations = [
+    {
+        label: "Finance",
+        perspective: "The city must retain enough financial capacity for other infrastructure.",
+        questions: [
+            ["Can we afford the bond?",
+             "We need to examine existing debt and future revenues."],
+            ["Would you support a smaller bond?",
+             "Potentially, if we can responsibly fund the remaining investment."]
+        ]
+    },
+    {
+        label: "Environment",
+        perspective: "Green infrastructure can reduce urban heat and improve environmental resilience.",
+        questions: [
+            ["Why invest in parks?",
+             "Trees, shade and permeable surfaces can reduce heat exposure."],
+            ["Are green bonds necessary?",
+             "No. Environmental benefits depend on the investment, not just the financing."]
+        ]
+    },
+    {
+        label: "Health",
+        perspective: "Unequal access to green space can contribute to unequal health outcomes.",
+        questions: [
+            ["What are the health benefits?",
+             "Accessible parks can support physical activity and reduce heat exposure."],
+            ["Who benefits most?",
+             "We should prioritize residents with the greatest existing health vulnerabilities."]
+        ]
+    },
+    {
+        label: "Water",
+        perspective: "New infrastructure creates long-term operational obligations.",
+        questions: [
+            ["What are your concerns?",
+             "Irrigation, water availability and recurring maintenance costs."],
+            ["Can we reduce maintenance costs?",
+             "Native vegetation and water-efficient landscaping could help."]
+        ]
+    },
+    {
+        label: "Community",
+        perspective: "Residents deserve equitable investment and meaningful participation.",
+        questions: [
+            ["What do residents need?",
+             "Safe, shaded and accessible spaces that reflect everyday needs."],
+            ["Do residents support the proposal?",
+             "We support improvements, but the design must reflect residents' priorities."]
+        ]
+    },
+    {
+        label: "Council",
+        perspective: "The proposal must balance public needs and institutional responsibilities.",
+        questions: [
+            ["What makes a good decision?",
+             "One that addresses community needs while remaining financially feasible."],
+            ["Do we need unanimous agreement?",
+             "No, but unresolved concerns should remain on record."]
+        ]
+    }
+];
+
+const title = document.getElementById('title');
+const debate = document.getElementById('debate');
+const card = document.getElementById('intro-card');
+const roundStart = document.getElementById('round-start');
+const next = document.getElementById('next');
+
+const reducedMotion = matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
+const titleDuration = 2;
+const orbitDuration = reducedMotion ? 1 : 12;
+const introStart = titleDuration + orbitDuration;
+const speakerDuration = 10;
+const briefingStart = introStart + 6 * speakerDuration;
+const debateStart = briefingStart + 9;
+const debateLiveStart = debateStart + 3.6;
+
+
+let started = performance.now();
+let previousFrame = started;
+let currentPhase = "";
+
+const cameraTarget = new THREE.Vector3(0, 0.9, 0);
+const desiredPosition = new THREE.Vector3();
+const desiredTarget = new THREE.Vector3();
+
+camera.position.set(2.6, 3.8, 6.2);
+
+const consultPanel = document.getElementById('consult-panel');
+const back = document.getElementById('back');
+const skipDebate = document.getElementById('skip-debate');
+const debateTools = document.getElementById('debate-tools');
+const bubbleActions = document.getElementById('bubble-actions');
+const talkAgents = document.getElementById('talk-agents');
+const anchorPanel = document.getElementById('consult-anchor');
+const clearAnchor = document.getElementById('clear-anchor');
+const optionalPaths = { intervention1: 'council', intervention2: 'adjourn' };
+
+function debateAvailable() {
+    return (performance.now() - started) / 1000 >= debateLiveStart;
+}
+function syncDebateControls(phase) {
+    const available = phase.startsWith('drama-') || phase === 'consultation';
+    back.hidden = !available;
+    debateTools.hidden = !available;
+    skipDebate.hidden = available;
+    const node = dramaNodes[dramaId];
+    back.disabled = liveBusy || (!debateConsulting && !dramaHistory.length);
+    next.disabled = liveBusy || (available && (debateConsulting || !(node.next || optionalPaths[dramaId])));
+    talkAgents.disabled = liveBusy;
+    document.getElementById('question-speaker').disabled = liveBusy;
+    document.getElementById('cross-question').disabled = liveBusy;
+    document.getElementById('debate-position').textContent = debateConsulting
+        ? 'Return to the same argument with Back.'
+        : node.type === 'choice' ? 'Optional intervention · Next skips'
+        : node.next ? 'Explore this argument or continue' : 'Discussion remains open';
+}
+function visibleStatement() {
+    if (debateConsulting) {
+        return selectedParticipant >= 0 && consultSpeech
+            ? (consultSpeech.subtitle === 'What would you like to ask about that statement?' ? consultAnchor : {speaker: selectedParticipant, text: consultSpeech.subtitle}) : null;
+    }
+    const node = dramaNodes[dramaId];
+    return node.type === 'line' ? {speaker: node.speaker, text: node.text} : null;
+}
+function openConsultation(mode, index=-1) {
+    if (liveBusy || !debateAvailable()) return;
+    const reference = mode === 'any' ? null : visibleStatement();
+    if (mode !== 'any' && !reference) return;
+    consultAnchor = reference;
+    debateConsulting = true;
+    openLiveOnSelection = mode !== 'any';
+    selectedParticipant = -1;
+    consultSpeech = null;
+    liveForm.hidden = true;
+    liveQuestion.value = '';
+    liveStatus.textContent = '';
+    dramaPanel.hidden = true;
+    card.style.opacity = '0';
+    bubbleActions.hidden = true;
+    speechTail.style.display = 'none';
+    consultPanel.hidden = false;
+    renderConsultation();
+    if (mode === 'speaker') selectParticipant(reference.speaker);
+    else if (index >= 0) selectParticipant(index);
+    syncDebateControls('consultation');
+}
+function leaveConsultation() {
+    if (liveBusy) return;
+    debateConsulting = false;
+    consultAnchor = null;
+    consultSpeech = null;
+    openLiveOnSelection = false;
+    selectedParticipant = -1;
+    liveForm.hidden = true;
+    liveQuestion.value = '';
+    liveStatus.textContent = '';
+    consultPanel.hidden = true;
+    bubbleActions.hidden = true;
+    card.style.opacity = '0';
+    speechTail.style.display = 'none';
+    currentPhase = ''; // render the same original debate node again
+    syncDebateControls('drama-' + dramaId);
+}
+talkAgents.addEventListener('click', () => openConsultation('any'));
+document.getElementById('question-speaker').addEventListener('click', () => openConsultation('speaker'));
+document.getElementById('cross-question').addEventListener('click', () => openConsultation('cross'));
+clearAnchor.addEventListener('click', () => {
+    if (liveBusy) return;
+    consultAnchor = null;
+    openLiveOnSelection = false;
+    renderConsultation();
+    if (selectedParticipant >= 0) refreshGuidedQuestions();
+});
+back.addEventListener('click', () => {
+    if (liveBusy) return;
+    if (debateConsulting) { leaveConsultation(); return; }
+    const prior = dramaHistory.pop();
+    if (!prior) return;
+    dramaId = prior.from;
+    currentPhase = '';
+    syncDebateControls('drama-' + dramaId);
+});
+skipDebate.addEventListener('click', () => {
+    if (!liveBusy && !debateAvailable()) started = performance.now() - (debateLiveStart + 0.01)*1000;
+});
+const seatButtons = document.getElementById('seat-buttons');
+const questions = document.getElementById('question-buttons');
+const answerBox = document.getElementById('consult-answer');
+const returnButton = document.getElementById('return-table');
+
+let selectedParticipant = -1;
+let consultSpeakUntil = 0;
+
+const discoveries = new Set();
+const lastQuestion = new Map();
+
+const seatControls = consultations.map((person, i) => {
+    const button = document.createElement('button');
+    button.textContent = person.label;
+    button.addEventListener('click', () => selectParticipant(i));
+    seatButtons.appendChild(button);
+    return button;
+});
+
+function exploredCount() {
+    return consultations.filter((_, i) =>
+        discoveries.has(i + ':0') ||
+        discoveries.has(i + ':1')
+    ).length;
+}
+
+function renderConsultation() {
+
+    const selected = selectedParticipant >= 0;
+    consultPanel.classList.toggle('has-speaker', selected);
+    syncLiveConsultation();
+    anchorPanel.hidden = !consultAnchor;
+    document.getElementById('anchor-role').textContent = consultAnchor ? introductions[consultAnchor.speaker].name : '';
+    document.getElementById('anchor-statement').textContent = consultAnchor ? '“' + consultAnchor.text + '”' : '';
+
+    document.getElementById('consult-name').textContent =
+        selected
+        ? introductions[selectedParticipant].name
+        : (consultAnchor ? 'Cross-question an institution' : 'Talk to institutional agents');
+
+    document.getElementById('consult-role').textContent =
+        selected
+        ? (introductions[selectedParticipant].name === introductions[selectedParticipant].role ? '' : introductions[selectedParticipant].role)
+        : '';
+
+    document.getElementById('consult-perspective').textContent =
+        selected
+        ? consultations[selectedParticipant].perspective
+        : (consultAnchor ? 'Choose which institution should respond to this statement.' : 'Who would you like to speak with?');
+
+    questions.hidden = !selected || Boolean(consultAnchor);
+    returnButton.hidden = false;
+    answerBox.hidden = true;
+
+    seatControls.forEach((button, i) => {
+
+        const count = Number(discoveries.has(i + ':0'))
+            + Number(discoveries.has(i + ':1'));
+
+        button.textContent = consultations[i].label;
+
+        button.setAttribute(
+            'aria-pressed',
+            String(selectedParticipant === i)
+        );
+    });
+
+    if (selected) {
+        const person = consultations[selectedParticipant];
+
+        document.getElementById('question-one').textContent =
+            person.questions[0][0];
+
+        document.getElementById('question-two').textContent =
+            person.questions[1][0];
+
+        if (lastQuestion.has(selectedParticipant)) {
+            const q = lastQuestion.get(selectedParticipant);
+            answerBox.textContent = person.questions[q][1];
+            answerBox.hidden = false;
+        }
+    }
+
+    const count = exploredCount();
+
+    document.getElementById('consult-progress').textContent =
+        'Perspectives explored: ' + count + ' / 6';
+
+    document.getElementById('progress-fill').style.width =
+        (count / 6 * 100) + '%';
+
+    const notebook = document.getElementById('notebook-list');
+    notebook.replaceChildren();
+
+    if (!agentMemory.history.length) {
+        const li=document.createElement('li');
+        li.textContent='No perspectives recorded yet.';
+        notebook.appendChild(li);
+    }
+    agentMemory.history.forEach(entry => {
+        const li=document.createElement('li');
+        li.textContent=entry.speaker + (entry.origin==='live' ? ' · LIVE AI' : '') + ': ' + entry.text;
+        notebook.appendChild(li);
+    });
+}
+
+function selectParticipant(index) {
+    if (liveBusy) return;
+    liveForm.hidden=true;
+    liveStatus.textContent='';
+
+    selectedParticipant = index;
+    consultSpeakUntil = performance.now() + 5000;
+
+    consultPanel.hidden = false;
+    renderConsultation();
+    if (openLiveOnSelection) openLiveForm();
+    showConsultCard(
+        "CONVERSATION",
+        introductions[index].name,
+        introductions[index].role,
+        consultAnchor ? "What would you like to ask about that statement?" : consultations[index].perspective
+    );
+}
+
+function askQuestion(index) {
+    if (liveBusy) return;
+    if (selectedParticipant >= 0) {
+        const p=introductions[selectedParticipant];
+        const q=consultations[selectedParticipant].questions[index];
+        agentMemory.add('Player → '+p.name,q[0],'human');
+        agentMemory.add(p.name,q[1],'scripted');
+    }
+
+    if (selectedParticipant < 0) return;
+
+    discoveries.add(selectedParticipant + ':' + index);
+    lastQuestion.set(selectedParticipant, index);
+    consultSpeakUntil = performance.now() + 5000;
+
+    renderConsultation();
+
+    showConsultCard(
+        "CONVERSATION",
+        introductions[selectedParticipant].name,
+        introductions[selectedParticipant].role,
+        consultations[selectedParticipant].questions[index][1]
+    );
+}
+
+document.getElementById('question-one')
+    .addEventListener('click', () => askQuestion(0));
+
+document.getElementById('question-two')
+    .addEventListener('click', () => askQuestion(1));
+
+returnButton.addEventListener('click', leaveConsultation);
+
+// Select characters directly in the 3D scene.
+
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+renderer.domElement.addEventListener('click', event => {
+
+    if (liveBusy || !debateAvailable()) return;
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    pointer.set(
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1
+    );
+
+    raycaster.setFromCamera(pointer, camera);
+
+    const hits = raycaster.intersectObjects(
+        heads.map(person => person.group),
+        true
+    );
+
+    if (!hits.length) return;
+
+    let object = hits[0].object;
+
+    while (object) {
+
+        const index = heads.findIndex(
+            person => person.group === object
+        );
+
+        if (index >= 0) {
+            if (debateConsulting) selectParticipant(index);
+            else openConsultation('any', index);
+            return;
+        }
+
+        object = object.parent;
+    }
+});
+
+const dramaPanel = document.getElementById('drama-panel');
+
+function advanceDrama(destination) {
+    if (debateConsulting || liveBusy) return;
+    const node = dramaNodes[dramaId];
+    const target = destination || node.next || optionalPaths[dramaId];
+    if (!target || !dramaNodes[target]) return;
+    dramaHistory.push({from: dramaId, to: target});
+    dramaId = target;
+    currentPhase = '';
+    syncDebateControls('drama-' + dramaId);
+}
+
+function showDramaPanel(node) {
+
+    const id = dramaId;
+
+    document.getElementById('drama-label').textContent =
+        node.type === 'event'
+        ? 'INCOMING DEVELOPMENT'
+        : 'YOUR INTERVENTION';
+
+    document.getElementById('drama-heading').textContent =
+        node.heading;
+
+    document.getElementById('drama-description').textContent =
+        node.description;
+
+    const container =
+        document.getElementById('drama-choices');
+
+    container.replaceChildren();
+
+    if (id === 'intervention1') {
+
+        const summary = document.createElement('div');
+        summary.className = 'argument-summary';
+
+        const argumentsOnTable = [
+            ['Finance', 'Can we afford the debt?'],
+            ['Community', 'Is investment equitable?'],
+            ['Environment', 'Can parks reduce heat?'],
+            ['Health', 'What does delay cost?'],
+            ['Water', 'Can we maintain the parks?'],
+            ['Council', 'Can we reconcile these concerns?']
+        ];
+
+        argumentsOnTable.forEach(([role, argument]) => {
+
+            const item = document.createElement('div');
+            const label = document.createElement('strong');
+            const text = document.createElement('span');
+
+            label.textContent = role;
+            text.textContent = argument;
+
+            item.append(label, text);
+            summary.appendChild(item);
+        });
+
+        container.appendChild(summary);
+    }
+
+    const choices = node.type === 'event'
+        ? [['Continue deliberation', '', node.next]]
+        : node.choices;
+
+    choices.forEach(([label, detail, destination]) => {
+
+        const button = document.createElement('button');
+        button.textContent = label;
+
+        if (detail) {
+            const span = document.createElement('span');
+            span.textContent = detail;
+            button.appendChild(span);
+        }
+
+        button.addEventListener('click', () => {
+
+            if (dramaId !== id || debateConsulting || liveBusy) return;
+
+            dramaPanel.hidden = true;
+            agentMemory.add("Player", label, "human");
+            advanceDrama(destination);
+        });
+
+        container.appendChild(button);
+    });
+
+    dramaPanel.hidden = false;
+}
+
+const speechTail = document.getElementById('speech-tail');
+const speechPointer = document.getElementById('speech-pointer');
+const speechPosition = new THREE.Vector3();
+
+
+let previousComicPhase = "";
+
+function screenPoint(vector) {
+
+    const p = vector.clone().project(camera);
+
+    return {
+        x: (p.x + 1) * innerWidth / 2,
+        y: (1 - p.y) * innerHeight / 2,
+        z: p.z
+    };
+}
+
+function headBounds(index) {
+
+    const centre = heads[index].head.getWorldPosition(
+        new THREE.Vector3()
+    );
+
+    const origin = screenPoint(centre);
+
+    if (origin.z < -1 || origin.z > 1) return null;
+
+    const points = [];
+
+    // Project a volume enclosing the entire head,
+    // rather than using a fixed pixel offset.
+    for (const x of [-0.20, 0.20]) {
+        for (const y of [-0.22, 0.23]) {
+            for (const z of [-0.20, 0.20]) {
+
+                points.push(screenPoint(
+                    centre.clone().add(
+                        new THREE.Vector3(x, y, z)
+                    )
+                ));
+            }
+        }
+    }
+
+    return {
+        x: origin.x,
+        y: origin.y,
+        left: Math.min(...points.map(p => p.x)),
+        right: Math.max(...points.map(p => p.x)),
+        top: Math.min(...points.map(p => p.y)),
+        bottom: Math.max(...points.map(p => p.y))
+    };
+}
+
+function overlaps(a, b) {
+    return a.left < b.right &&
+        a.right > b.left &&
+        a.top < b.bottom &&
+        a.bottom > b.top;
+}
+
+function updateSpeechBubble(activeSpeaker, phase) {
+
+    const speaking = activeSpeaker >= 0 && (
+        phase.startsWith('speaker-') ||
+        phase.startsWith('drama-') ||
+        phase === 'consultation'
+    );
+
+    card.classList.toggle('live-tag', speaking && phase === 'consultation' && document.getElementById('intro-counter').textContent === 'LIVE AI');
+    card.classList.toggle(
+        'argument-tag',
+        speaking &&
+        phase.startsWith('drama-') &&
+        Boolean(openingArgumentLabels[dramaId])
+    );
+
+    const interactive = speaking && (phase.startsWith('drama-') || (phase === 'consultation' && consultSpeech?.subtitle !== 'What would you like to ask about that statement?'));
+    bubbleActions.hidden = !interactive;
+    if (!speaking) {
+
+        card.classList.remove(
+            'speech-bubble', 'comic-pop'
+        );
+
+        card.style.removeProperty('left');
+        card.style.removeProperty('top');
+
+        speechTail.style.display = 'none';
+        previousComicPhase = "";
+
+        return;
+    }
+
+    card.classList.add('speech-bubble');
+
+    camera.updateMatrixWorld();
+
+    const face = headBounds(activeSpeaker);
+
+    if (!face) {
+        bubbleActions.hidden = true;
+        card.style.opacity = '0';
+        speechTail.style.display = 'none';
+        return;
+    }
+
+    const w = card.offsetWidth;
+    const h = card.offsetHeight;
+    const margin = 16;
+    const gap = 24;
+
+    const clamp = (v, lo, hi) =>
+        Math.max(lo, Math.min(v, hi));
+
+    const sideTop = clamp(
+        face.top + 5,
+        margin,
+        innerHeight - h - margin
+    );
+
+    // Prefer empty space beside the entire head.
+    const candidates = [
+        {
+            left: face.right + gap,
+            top: sideTop,
+            side: 'right'
+        },
+        {
+            left: face.left - w - gap,
+            top: sideTop,
+            side: 'left'
+        },
+        {
+            left: clamp(
+                face.x - w / 2,
+                margin,
+                innerWidth - w - margin
+            ),
+            top: face.top - h - gap,
+            side: 'above'
+        },
+        {
+            left: clamp(
+                face.x - w / 2,
+                margin,
+                innerWidth - w - margin
+            ),
+            top: face.bottom + gap,
+            side: 'below'
+        }
+    ];
+
+    const protectedFace = {
+        left: face.left - 8,
+        right: face.right + 8,
+        top: face.top - 8,
+        bottom: face.bottom + 8
+    };
+
+    const controls = [
+        document.getElementById('next'),
+        document.getElementById('replay'),
+        back.hidden ? null : back,
+        skipDebate.hidden ? null : skipDebate,
+        debateTools.hidden ? null : debateTools,
+        consultPanel.hidden ? null : consultPanel
+    ].filter(Boolean).map(
+        element => element.getBoundingClientRect()
+    );
+
+    const chosen = candidates.find(p => {
+
+        const rect = {
+            left: p.left,
+            top: p.top,
+            right: p.left + w,
+            bottom: p.top + h
+        };
+
+        return rect.left >= margin &&
+            rect.top >= margin &&
+            rect.right <= innerWidth - margin &&
+            rect.bottom <= innerHeight - margin &&
+            !overlaps(rect, protectedFace) &&
+            !controls.some(c => overlaps(rect, c));
+    });
+
+    // During camera movement, wait for a clear position
+    // rather than covering the speaker's face.
+    if (!chosen) {
+        bubbleActions.hidden = true;
+        card.style.opacity = '0';
+        speechTail.style.display = 'none';
+        return;
+    }
+
+    const { left, top, side } = chosen;
+
+    card.style.left = left + 'px';
+    card.style.top = top + 'px';
+    card.style.opacity = '1';
+
+    let pointer;
+
+    if (side === 'right' || side === 'left') {
+
+        const edge = side === 'right'
+            ? left + 2 : left + w - 2;
+
+        const tip = side === 'right'
+            ? face.right + 5 : face.left - 5;
+
+        const anchor = clamp(
+            face.y, top + 18, top + h - 18
+        );
+
+        pointer = `M ${edge} ${anchor - 9}
+                   L ${tip} ${face.y}
+                   L ${edge} ${anchor + 9} Z`;
+
+    } else {
+
+        const edge = side === 'above'
+            ? top + h - 2 : top + 2;
+
+        const tip = side === 'above'
+            ? face.top - 5 : face.bottom + 5;
+
+        const anchor = clamp(
+            face.x, left + 18, left + w - 18
+        );
+
+        pointer = `M ${anchor - 9} ${edge}
+                   L ${face.x} ${tip}
+                   L ${anchor + 9} ${edge} Z`;
+    }
+
+    speechTail.setAttribute(
+        'viewBox',
+        `0 0 ${innerWidth} ${innerHeight}`
+    );
+
+    speechPointer.setAttribute('d', pointer);
+    speechPointer.setAttribute('fill', '#f5f0e4');
+
+    speechTail.style.display = 'block';
+
+    if (phase !== previousComicPhase) {
+
+        card.classList.remove('comic-pop');
+        void card.offsetWidth;
+        card.classList.add('comic-pop');
+
+        previousComicPhase = phase;
+    }
+}
+
+// OCCASIONAL SCRIPTED REACTIONS
+
+const reactionBubble =
+    document.getElementById('reaction-bubble');
+
+const comicReactions = {
+    'drama-community': 0,
+    'drama-grantObjection': 0,
+    'drama-intervention1': 0,
+    'drama-intervention2': 4
+};
+
+function updateReaction(phase) {
+
+    reactionBubble.hidden = true;
+
+    const index = comicReactions[phase];
+
+    if (index === undefined) return;
+
+    const face = headBounds(index);
+
+    if (!face) return;
+
+    const x = face.x - 22;
+    const y = face.top - 40;
+
+    const rect = {
+        left: x,
+        top: y,
+        right: x + 46,
+        bottom: y + 32
+    };
+
+    if (
+        x < 16 ||
+        y < 16 ||
+        rect.right > innerWidth - 16 ||
+        rect.bottom > innerHeight - 16
+    ) return;
+
+    if (
+        card.style.opacity === '1' &&
+        overlaps(rect, card.getBoundingClientRect())
+    ) return;
+
+    if (
+        !dramaPanel.hidden &&
+        overlaps(rect, dramaPanel.getBoundingClientRect())
+    ) return;
+
+    reactionBubble.style.left = x + 'px';
+    reactionBubble.style.top = y + 'px';
+    reactionBubble.hidden = false;
+}
+
+const liveSection = document.getElementById('live-consult');
+const liveForm = document.getElementById('live-form');
+const liveModel = document.getElementById('live-model');
+const liveQuestion = document.getElementById('live-question');
+const liveStatus = document.getElementById('live-status');
+let liveBusy = false;
+const guidedMember = document.getElementById('guided-member');
+const guidedQuestions = document.getElementById('guided-questions');
+const roleTitles = ["Municipal Finance Officer", "Environmental Planner", "Public Health Officer", "Water Utility Representative", "Community Representative", "Elected Council Member"];
+const guidedPrompts = [
+    ["Do you agree with their argument?", role => `Do you agree with the ${role}'s latest recorded substantive argument? State your position and a specific reason.`],
+    ["What would you challenge?", role => `Which assumption in the ${role}'s latest recorded substantive argument would you challenge, and why?`],
+    ["Could you reconcile your positions?", role => `How could you reconcile your institutional priorities with the ${role}'s latest recorded substantive argument?`],
+    ["What would change your mind?", () => 'What specific evidence or change to the proposal would make you reconsider your current position?'],
+    ["What information is missing?", () => 'What is the most important missing information for your institutional assessment of the proposal?']
+];
+function refreshGuidedQuestions(){
+    const previous = guidedMember.value;
+    guidedMember.replaceChildren();
+    roleTitles.forEach((role,i)=>{
+        if(i===selectedParticipant) return;
+        const option=document.createElement('option');
+        option.value=String(i); option.textContent=role;
+        guidedMember.appendChild(option);
+    });
+    if([...guidedMember.options].some(o=>o.value===previous)) guidedMember.value=previous;
+    guidedMember.hidden = Boolean(consultAnchor);
+    const label = document.querySelector('label[for="guided-member"]');
+    label.textContent = consultAnchor ? 'Ask about this exact statement' : "Consider another participant's argument";
+    guidedQuestions.replaceChildren();
+    const prompts = !consultAnchor ? guidedPrompts : consultAnchor.speaker === selectedParticipant ? [
+        ['Why do you take this position?', () => 'Explain your reasoning behind this statement.'],
+        ['What evidence supports this?', () => 'What evidence supports this statement, and what is missing?'],
+        ['What would change your mind?', () => 'What would make you reconsider this position?']
+    ] : [
+        ['Do you agree with this statement?', () => 'Do you agree, partly agree or disagree with this exact statement? Give a specific reason from your institutional perspective.'],
+        ['What would you challenge?', () => 'Which assumption in this statement would you challenge, and why?'],
+        ['Could you reconcile your positions?', () => 'How could you reconcile your institutional priorities with this statement?'],
+        ['What information is missing?', () => 'What information is missing to evaluate this statement?']
+    ];
+    for(const [text,makePrompt] of prompts){
+        const button=document.createElement('button');
+        button.type='button'; button.textContent=text;
+        button.addEventListener('click',()=>{
+            if(liveBusy || selectedParticipant<0) return;
+            liveQuestion.value=makePrompt(roleTitles[Number(guidedMember.value)]);
+            liveForm.requestSubmit(document.getElementById('live-send'));
+        });
+        guidedQuestions.appendChild(button);
+    }
+}
+function questionWithReference(question){
+    if(!consultAnchor) return question;
+    const role = roleTitles[consultAnchor.speaker];
+    return `Exact statement by ${role}: "${consultAnchor.text}". Assess this quoted statement, not a newer remark. Question: ${question}`;
+}
+
+// MODEL_CATALOGUE_V1 — load the catalogue only when live AI is opened.
+const catalogueStatus=document.getElementById('model-catalogue-status');
+const catalogueInfo=document.getElementById('model-catalogue-info');
+let catalogueReady=false, catalogueLoading=false;
+function updateModelInfo(){
+    const m=models.find(item=>item.id===liveModel.value);
+    if(!m) return;
+    const parts=[m.memory ? 'Estimated model GPU memory: '+(m.memory/1000).toFixed(2)+' GB. More memory may be needed alongside the 3D scene.' : 'GPU memory estimate unavailable.'];
+    if(m.features?.length) parts.push('Required GPU features: '+m.features.join(', ')+'.');
+    if(m.context>0) parts.push('Catalogue context: '+m.context+' tokens.');
+    parts.push('Experimental unless tested. Only your selected model is downloaded when you ask a question.');
+    catalogueInfo.textContent=parts.join(' ');
+}
+function renderModelCatalogue(){
+    const previous=liveModel.value || 'Llama-3.2-1B-Instruct-q4f32_1-MLC';
+    const groups=new Map();
+    liveModel.replaceChildren();
+    for(const m of models){
+        if(!groups.has(m.group)){
+            const g=document.createElement('optgroup');g.label=m.group;
+            groups.set(m.group,g);liveModel.appendChild(g);
+        }
+        const o=document.createElement('option');o.value=m.id;o.textContent=m.label;
+        groups.get(m.group).appendChild(o);
+    }
+    if([...liveModel.options].some(o=>o.value===previous)) liveModel.value=previous;
+    updateModelInfo();
+}
+async function refreshModelCatalogue(){
+    if(catalogueReady||catalogueLoading) return;
+    catalogueLoading=true;
+    catalogueStatus.textContent='Loading available model list (no model weights downloaded)…';
+    try{
+        await loadModelCatalogue();
+        catalogueReady=true;
+        renderModelCatalogue();
+        catalogueStatus.textContent=models.length+' text-model variants available. Hardware compatibility varies.';
+    }catch(e){
+        catalogueStatus.textContent='Catalogue unavailable. Initial Llama choices remain visible; reopen Live AI to retry. Model loading still requires WebLLM access.';
+    }finally{catalogueLoading=false;}
+}
+liveModel.addEventListener('change',updateModelInfo);
+renderModelCatalogue();
+function syncLiveConsultation(){
+    liveSection.hidden=selectedParticipant<0;
+    if(selectedParticipant<0){liveForm.hidden=true;liveStatus.textContent='';}
+}
+function setLiveBusy(value){
+    liveBusy=value;
+    consultPanel.querySelectorAll('button,select,textarea').forEach(el=>el.disabled=value);
+    document.getElementById('replay').disabled=value;
+    syncDebateControls(debateConsulting ? 'consultation' : currentPhase);
+}
+function openLiveForm(){
+    if (liveBusy || selectedParticipant < 0) return;
+    void refreshModelCatalogue();
+    refreshGuidedQuestions();liveForm.hidden=false;liveStatus.textContent='';liveQuestion.focus();
+}
+document.getElementById('live-open').addEventListener('click',openLiveForm);
+document.getElementById('live-close').addEventListener('click',()=>{liveForm.hidden=true;liveStatus.textContent='';});
+liveForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(liveBusy || selectedParticipant<0) return;
+    const id=selectedParticipant;
+    const question=liveQuestion.value.trim();
+    if(!question) return;
+    const modelQuestion = questionWithReference(question);
+    if(modelQuestion.length > 500){
+        liveStatus.textContent='Please shorten your question so the exact statement and question fit in the model context.';
+        return;
+    }
+    const person=introductions[id];
+    setLiveBusy(true);
+    try {
+        const response=await liveReply({agentId:id,question:modelQuestion,history:agentMemory.history,modelId:liveModel.value,onProgress:t=>liveStatus.textContent=t});
+        agentMemory.add('Player → '+person.name,modelQuestion,'human');
+        agentMemory.add(person.name,response.text,'live');
+        liveForm.hidden=true;
+        liveQuestion.value='';
+        liveStatus.textContent='Live AI response · '+(models.find(m=>m.id===response.modelId)?.label || response.modelId);
+        consultSpeakUntil=performance.now()+5000;
+        showConsultCard('LIVE AI',person.name,person.role,response.text);
+        renderConsultation();
+    } catch(e){liveStatus.textContent='Live AI: '+(e.message||String(e))+' You can retry or use the scripted questions.';}
+    finally {setLiveBusy(false);}
+});
+
+function showConsultCard(counter, name, role, subtitle) {
+    consultSpeech = {counter, name, role, subtitle};
+    showCard(counter, name, role, subtitle);
+}
+function showCard(counter, name, role, subtitle) {
+    document.getElementById('intro-counter').textContent = counter;
+    document.getElementById('intro-name').textContent = name;
+    document.getElementById('intro-role').textContent = name === role ? '' : role;
+    document.getElementById('intro-subtitle').textContent = subtitle;
+    card.style.opacity = '1';
+}
+
+function replay() {
+    if (liveBusy) return;
+    agentMemory.reset();
+    liveForm.hidden=true;
+    liveStatus.textContent='';
+    started = performance.now();
+    currentPhase = "";
+
+    dramaId = 'opening';
+    debateConsulting = false;
+    consultAnchor = null;
+    consultSpeech = null;
+    openLiveOnSelection = false;
+    liveQuestion.value = '';
+    bubbleActions.hidden = true;
+    debateTools.hidden = true;
+    back.hidden = true;
+    skipDebate.hidden = false;
+    dramaHistory.length = 0;
+    dramaPanel.hidden = true;
+    roundStart.classList.remove('active');
+    roundStart.setAttribute('aria-hidden', 'true');
+    camera.position.set(2.6, 3.8, 6.2);
+    cameraTarget.set(0, 0.9, 0);
+    title.style.opacity = '1';
+    debate.style.opacity = '0';
+    card.style.opacity = '0';
+    next.disabled = false;
+
+    selectedParticipant = -1;
+    consultSpeakUntil = 0;
+
+    discoveries.clear();
+    lastQuestion.clear();
+
+    consultPanel.hidden = true;
+    document.getElementById('notebook').open = false;
+    renderer.domElement.style.cursor = 'default';
+
+    renderConsultation();
+}
+
+document.getElementById('replay')
+    .addEventListener('click', replay);
+
+next.addEventListener('click', () => {
+    const elapsed = (performance.now() - started) / 1000;
+
+    if (liveBusy) return;
+    if (elapsed >= debateLiveStart) {
+        if (!debateConsulting) advanceDrama();
+        return;
+    }
+
+    const boundaries = [
+        titleDuration,
+        introStart,
+        ...introductions.map(
+            (_, i) => introStart + (i + 1) * speakerDuration
+        ),
+        debateStart,
+        debateLiveStart
+    ];
+
+    const boundary = boundaries.find(t => t > elapsed + 0.05);
+
+    if (boundary !== undefined) {
+        started = performance.now() - boundary * 1000;
+    }
+});
+
+function wideShot() {
+    desiredPosition.set(3.8, 3.5, 5.2);
+    desiredTarget.set(0, 0.9, 0);
+}
+
+
+function speakerShot(index) {
+
+    const person = heads[index].group;
+    const radial = person.position.clone().normalize();
+
+    const tangent = new THREE.Vector3(
+        radial.z, 0, -radial.x
+    );
+
+    const narrow = innerWidth < 750;
+
+    // Wider composition, leaving space for dialogue.
+    desiredPosition.copy(radial).multiplyScalar(
+        narrow ? -1.35 : -0.65
+    );
+
+    desiredPosition.addScaledVector(tangent, 0.35);
+    desiredPosition.y = 1.95;
+
+    desiredTarget.copy(person.position);
+    desiredTarget.y = narrow ? 1.05 : 1.35;
+
+    if (!narrow) {
+
+        const forward = desiredTarget.clone()
+            .sub(desiredPosition).normalize();
+
+        const right = forward.clone()
+            .cross(new THREE.Vector3(0, 1, 0))
+            .normalize();
+
+        // Frame the speaker slightly left of centre.
+        desiredTarget.addScaledVector(right, 0.65);
+    }
+}
+
+function animate(now) {
+    requestAnimationFrame(animate);
+
+    const dt = Math.min((now - previousFrame) / 1000, 0.1);
+    previousFrame = now;
+
+    const elapsed = (now - started) / 1000;
+
+    let activeSpeaker = -1;
+    let phase;
+
+    if (elapsed < titleDuration) {
+
+        phase = "title";
+        wideShot();
+
+    } else if (elapsed < introStart) {
+
+        phase = "orbit";
+
+        const progress = Math.min(
+            (elapsed - titleDuration) / orbitDuration, 1
+        );
+
+        const eased = progress * progress * (3 - 2 * progress);
+        const angle = 0.4 + eased * Math.PI * 2;
+
+        if (reducedMotion) {
+            wideShot();
+        } else {
+            desiredPosition.set(
+                Math.sin(angle) * 6.5,
+                3.7,
+                Math.cos(angle) * 6.5
+            );
+
+            desiredTarget.set(0, 0.9, 0);
+        }
+
+    } else if (elapsed < briefingStart) {
+
+        activeSpeaker = Math.floor(
+            (elapsed - introStart) / speakerDuration
+        );
+
+        phase = "speaker-" + activeSpeaker;
+        speakerShot(activeSpeaker);
+
+    } else if (elapsed < debateStart) {
+
+        phase = "briefing";
+        wideShot();
+
+    } else if (elapsed < debateLiveStart) {
+
+        phase = "debate-intro";
+        wideShot();
+
+    } else if (!debateConsulting) {
+
+        const node = dramaNodes[dramaId];
+        phase = 'drama-' + dramaId;
+        if (node.type === 'line') {
+            activeSpeaker = node.speaker;
+            speakerShot(activeSpeaker);
+        } else {
+            wideShot();
+        }
+
+    } else {
+
+        phase = "consultation";
+        activeSpeaker = selectedParticipant;
+
+        if (selectedParticipant >= 0) {
+            speakerShot(selectedParticipant);
+        } else {
+            wideShot();
+        }
+
+    }
+
+    // Update subtitles only when the scene changes.
+    if (phase !== currentPhase) {
+
+        title.style.opacity = phase === "title" ? '1' : '0';
+        card.style.opacity = '0';
+        debate.style.opacity = '0';
+        roundStart.classList.remove('active');
+        roundStart.setAttribute('aria-hidden', 'true');
+
+        consultPanel.hidden = phase !== "consultation";
+        dramaPanel.hidden = true;
+
+        renderer.domElement.style.cursor =
+            phase === "consultation" || phase.startsWith('drama-') ? "pointer" : "default";
+
+        if (phase === "consultation") {
+            renderConsultation();
+            if (consultSpeech && selectedParticipant >= 0) {
+                const d=consultSpeech;
+                showCard(d.counter,d.name,d.role,d.subtitle);
+            }
+
+        } else if (phase.startsWith('drama-')) {
+
+            const node = dramaNodes[dramaId];
+
+            if (node.type === 'line') {
+
+                const person = introductions[node.speaker];
+
+                showCard(
+                    openingArgumentLabels[dramaId] || "DEBATE 01 / DELIBERATION",
+                    person.name,
+                    person.role,
+                    node.text
+                );
+                agentMemory.add(person.name, node.text, "scripted", dramaId);
+
+            } else {
+
+                showDramaPanel(node);
+
+            }
+
+        } else if (activeSpeaker >= 0) {
+
+            const person = introductions[activeSpeaker];
+
+            showCard(
+                "PARTICIPANT " + (activeSpeaker + 1) + " / 6",
+                person.name,
+                person.role,
+                person.dialogue
+            );
+
+        } else if (phase === "briefing") {
+
+            showCard(
+                "POLICY BRIEFING",
+                "Neighbourhood Park Improvement",
+                "Municipal Green Bond Proposal",
+                "The city proposes a green bond to improve parks in an underserved neighbourhood."
+            );
+
+        } else if (phase === "debate-intro") {
+
+            roundStart.classList.add('active');
+            roundStart.setAttribute('aria-hidden', 'false');
+
+        } else if (phase === "debate") {
+
+            showCard(
+                "DEBATE 01 / COMPLETE",
+                "The Financing Question",
+                "DELIBERATION",
+                "How can the city finance park improvements responsibly?"
+            );
+
+            next.disabled = true;
+
+        }
+
+        currentPhase = phase;
+        syncDebateControls(phase);
+    }
+
+    // Smooth cinematic transitions.
+    const blend = reducedMotion ? 1 : 1 - Math.exp(-dt * 3);
+
+    camera.position.lerp(desiredPosition, blend);
+    cameraTarget.lerp(desiredTarget, blend);
+    camera.lookAt(cameraTarget);
+
+    // Participants look towards the current speaker.
+    heads.forEach((person, i) => {
+
+        let yaw = 0;
+        let pitch = 0;
+        let gesture = 0;
+
+        if (activeSpeaker >= 0 && i !== activeSpeaker) {
+
+            const point = heads[activeSpeaker]
+                .group.position.clone();
+
+            person.group.worldToLocal(point);
+
+            yaw = THREE.MathUtils.clamp(
+                Math.atan2(point.x, point.z),
+                -1.10, 1.10
+            );
+
+        }
+
+        if (
+            i === activeSpeaker &&
+            !reducedMotion &&
+            (phase !== 'consultation' || now < consultSpeakUntil)
+        ) {
+
+            pitch = Math.sin(now * 0.003) * 0.10;
+            yaw = Math.sin(now * 0.0018) * 0.12;
+            gesture = -0.10 - Math.sin(now * 0.0025) * 0.10;
+
+        }
+
+        person.head.rotation.y = THREE.MathUtils.lerp(
+            person.head.rotation.y, yaw, blend
+        );
+
+        person.head.rotation.x = THREE.MathUtils.lerp(
+            person.head.rotation.x, pitch, blend
+        );
+
+        if (person.gesture) {
+            person.gesture.rotation.x = THREE.MathUtils.lerp(
+                person.gesture.rotation.x, gesture, blend
+            );
+        }
+
+    });
+
+    updateSpeechBubble(activeSpeaker, phase);
+    updateReaction(phase);
+    renderer.render(scene, camera);
+}
+
+requestAnimationFrame(animate);
+
+window.addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+});
+
+</script>
+</body>
+</html>
