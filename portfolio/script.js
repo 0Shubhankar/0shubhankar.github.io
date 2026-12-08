@@ -301,8 +301,8 @@ const portfolioItems = [
     },
     {
       projectType: "Investment Simulation",
-      smallTitle: "The $100 Million Mistake!",
-      title: "The $100 Million Mistake!",
+      smallTitle: "One City. $100 Million.",
+      title: "One City. $100 Million.",
       titleLink: "42/index.html",
       tags: ["Investment Game", "Asset Valuation", "Project Finance", "DCF", "Portfolio Risk", "Municipal Bonds", "Financial Modeling", "JavaScript"],
       image: "images/previews/42.webp",
