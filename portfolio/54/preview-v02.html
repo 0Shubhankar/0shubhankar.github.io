@@ -1145,6 +1145,15 @@ canvas { display: block; }
     line-height: 1.5;
 }
 </style>
+
+<style>
+body.opening-table-orbit > :not(canvas):not(#scenario-picker) {
+    visibility:hidden !important;
+}
+body.opening-table-orbit #scenario-picker.policy-cinematic {
+    background:transparent !important;
+}
+</style>
 </head>
 
 <body>
@@ -2953,7 +2962,25 @@ function animate(now) {
     const dt = Math.min((now - previousFrame) / 1000, 0.1);
     previousFrame = now;
 
-    if (scenarioChoosing) return;
+    if (scenarioChoosing) {
+        if(openingOrbit !== null){
+            const t=Math.max(0,Math.min(1,(now-openingOrbit)/4500));
+            const eased=t*t*(3-2*t);
+            const angle=0.4+eased*Math.PI*2;
+            camera.position.set(
+                Math.sin(angle)*6.5,3.7,Math.cos(angle)*6.5
+            );
+            cameraTarget.set(0,0.9,0);
+            camera.lookAt(cameraTarget);
+            renderer.render(scene,camera);
+            if(t>=1){
+                openingOrbit=null;
+                document.body.classList.remove('opening-table-orbit');
+                showPolicyCards();
+            }
+        }
+        return;
+    }
     const elapsed = (now - started) / 1000;
 
     let activeSpeaker = -1;
@@ -3490,7 +3517,14 @@ for(const button of document.querySelectorAll('[data-policy]')){
 customBack.addEventListener('click',()=>{if(customStep===2)showCustomStep(1);else showPolicyCards();});
 // A standalone title scene plays once, then gives way to the cards.
 const titleReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-setTimeout(()=>{if(scenarioChoosing&&!hasEntered)showPolicyCards();},titleReduced?100:3200);
+let openingOrbit = null;
+setTimeout(()=>{
+    if(!scenarioChoosing || hasEntered) return;
+    if(titleReduced){showPolicyCards();return;}
+    policyTitleScene.hidden=true;
+    document.body.classList.add('opening-table-orbit');
+    openingOrbit=performance.now();
+},titleReduced?100:3200);
 customDefaults.forEach((r,i)=>{
  const l=document.createElement('label');l.textContent='Institution '+(i+1)+' · Name';l.htmlFor='custom-role-'+i;
  const input=document.createElement('input');input.id='custom-role-'+i;input.value=r.role;input.maxLength=60;
@@ -3546,7 +3580,7 @@ document.getElementById('scenario-form').addEventListener('submit',event=>{
   document.querySelector('.round-topic').textContent=selected?.question||'Should the city issue a $15 million green bond?';
   hasEntered=true;scenarioChoosing=false;picker.hidden=true;previousFrame=performance.now();replay();
   // The masthead has already been shown: continue directly to the camera orbit.
-  started -= titleDuration * 1000 + 1;
+  started -= (introStart - Math.min(2, orbitDuration * 0.6)) * 1000;
   title.style.opacity='0';
  }catch(e){scenarioError.textContent=e.message;}
 });
